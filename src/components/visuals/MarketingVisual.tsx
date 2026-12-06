@@ -14,11 +14,11 @@ export function MarketingVisual() {
         </div>
         <svg viewBox="0 0 300 140" className="h-[110px] w-full overflow-visible" fill="none">
           <defs>
-            <linearGradient id="mk-a" x1="0" y1="0" x2="0" y2="1"><stop stopColor="rgb(232,108,28)" stopOpacity=".28" /><stop offset="1" stopColor="rgb(232,108,28)" stopOpacity="0" /></linearGradient>
+            <linearGradient id="mk-a" x1="0" y1="0" x2="0" y2="1"><stop stopColor="rgb(148,197,242)" stopOpacity=".28" /><stop offset="1" stopColor="rgb(148,197,242)" stopOpacity="0" /></linearGradient>
           </defs>
           {[30, 70, 110].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="white" strokeOpacity=".07" />)}
           <motion.path d={`${line} L300 140 L0 140Z`} fill="url(#mk-a)" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1, duration: 1 }} />
-          <motion.path d={line} stroke="rgb(232,108,28)" strokeWidth="2.5" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: "easeInOut" }} />
+          <motion.path d={line} stroke="rgb(148,197,242)" strokeWidth="2.5" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: "easeInOut" }} />
           <motion.circle cx="300" cy="10" r="4" fill="#fff" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.7 }} />
         </svg>
       </div>

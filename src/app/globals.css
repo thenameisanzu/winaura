@@ -3,16 +3,15 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
-   Design tokens – deep midnight canvas with restrained (~10%)
-   brand accents derived from the Winaura logo (warm orange & deep blue),
-   no neon.
+   Design tokens – deep midnight canvas, monochrome silver & cool
+   steel-blue accents (non-neon); brand orange lives in the logo.
 ------------------------------------------------------------------ */
 :root {
-  --bg: 7 10 15;
+  --bg: 5 8 13;
   --fg: 237 241 245;
-  --mint: 232 108 28;
-  --cyan: 56 116 168;
-  --violet: 16 54 88;
+  --mint: 148 197 242;
+  --cyan: 86 146 204;
+  --violet: 18 54 94;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -51,15 +50,15 @@ body {
   }
   .label::before {
     content: ""; @apply h-1.5 w-1.5 rounded-[2px] bg-mint;
-    box-shadow: 0 0 6px rgb(var(--mint) / .35);
+    box-shadow: 0 0 6px rgb(var(--mint) / .28);
   }
   .h1 { @apply font-sans font-medium tracking-[-0.045em] leading-[0.98] text-[clamp(2.7rem,7.4vw,6.6rem)]; }
   .h2 { @apply font-sans font-medium tracking-[-0.04em] leading-[1.02] text-[clamp(2.1rem,4.9vw,4.2rem)]; }
   .h3 { @apply font-sans font-medium tracking-[-0.03em] leading-[1.1] text-[clamp(1.35rem,2.4vw,1.9rem)]; }
   .lead { @apply text-[1.05rem] leading-[1.65] text-fg/65 sm:text-[1.15rem]; }
-  /* restrained brand gradient word */
+  /* platinum-silver to cool blue gradient word */
   .text-grad {
-    background: linear-gradient(105deg, #fff 10%, rgb(232 126 54) 62%, rgb(86 146 196) 100%);
+    background: linear-gradient(105deg, #ffffff 15%, #c7dff7 60%, rgb(var(--mint)) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 

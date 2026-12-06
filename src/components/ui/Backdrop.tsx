@@ -9,15 +9,15 @@ export function Backdrop() {
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
       <div
         className="absolute -left-[20%] -top-[25%] h-[85vmax] w-[85vmax] animate-drift"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--mint) / .08), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, rgb(var(--cyan) / .11), transparent)" }}
       />
       <div
         className="absolute -right-[25%] top-[18%] h-[90vmax] w-[90vmax] animate-drift-slow"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--violet) / .18), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, rgb(var(--violet) / .20), transparent)" }}
       />
       <div
         className="absolute -bottom-[35%] left-[10%] h-[80vmax] w-[80vmax] animate-drift [animation-delay:-12s]"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--cyan) / .10), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, rgb(var(--mint) / .08), transparent)" }}
       />
       {/* dot grid, fading toward the edges */}
       <div

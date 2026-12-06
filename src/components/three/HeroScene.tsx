@@ -27,11 +27,11 @@ function useBackdropTexture() {
     for (let x = 0; x <= W; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
     for (let y = 0; y <= H; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
 
-    // subtle vertical bars (mostly white/neutral with restrained logo orange & blue)
+    // subtle vertical bars (silver white & cool steel blue)
     const bars: [number, number, string][] = [
-      [150, 22, "232,108,28"], [265, 8, "255,255,255"], [372, 40, "56,116,168"],
-      [470, 10, "255,255,255"], [560, 26, "16,54,88"], [655, 8, "255,255,255"],
-      [745, 46, "232,108,28"], [850, 14, "255,255,255"], [940, 28, "56,116,168"],
+      [150, 22, "148,197,242"], [265, 8, "255,255,255"], [372, 40, "86,146,204"],
+      [470, 10, "255,255,255"], [560, 26, "18,54,94"], [655, 8, "255,255,255"],
+      [745, 46, "148,197,242"], [850, 14, "255,255,255"], [940, 28, "86,146,204"],
     ];
     for (const [x, w, rgb] of bars) {
       const grad = g.createLinearGradient(x - w * 2.4, 0, x + w * 2.4, 0);
@@ -148,9 +148,9 @@ export default function HeroScene({ active, mobile, onReady }: { active: boolean
       {/* studio lighting built from emissive panels – gives the glass crisp reflections */}
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={6} color="#ffffff" position={[-5, 3, 3]} scale={[7, 2, 1]} />
-        <Lightformer form="rect" intensity={3.2} color="#e86c1c" position={[5, -1, 3]} scale={[2, 7, 1]} />
-        <Lightformer form="rect" intensity={2.6} color="#103658" position={[0, -4, 2]} scale={[8, 1.5, 1]} />
-        <Lightformer form="ring" intensity={2.4} color="#3874a8" position={[0, 4, -4]} scale={4} />
+        <Lightformer form="rect" intensity={4} color="#94c5f2" position={[5, -1, 3]} scale={[2, 7, 1]} />
+        <Lightformer form="rect" intensity={3} color="#12365e" position={[0, -4, 2]} scale={[8, 1.5, 1]} />
+        <Lightformer form="ring" intensity={2.5} color="#5692cc" position={[0, 4, -4]} scale={4} />
       </Environment>
       <Wall />
       <GlassW mobile={mobile} />

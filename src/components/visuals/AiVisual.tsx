@@ -40,7 +40,7 @@ export function AiVisual({ stacked = false }: { stacked?: boolean }) {
               <span className="font-mono text-[9px] uppercase tracking-widest text-fg/55">{n.t}</span>
             </div>
             {k < arr.length - 1 && (
-              <svg viewBox="0 0 40 4" className="h-1 flex-1" preserveAspectRatio="none"><line x1="0" y1="2" x2="40" y2="2" stroke="rgb(232,108,28)" strokeWidth="2" strokeDasharray="4 4" className="animate-dash" /></svg>
+              <svg viewBox="0 0 40 4" className="h-1 flex-1" preserveAspectRatio="none"><line x1="0" y1="2" x2="40" y2="2" stroke="rgb(148,197,242)" strokeWidth="2" strokeDasharray="4 4" className="animate-dash" /></svg>
             )}
           </div>
         ))}

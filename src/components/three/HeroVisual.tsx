@@ -14,12 +14,12 @@ function GlassWFallback({ className }: { className?: string }) {
       <defs>
         <linearGradient id="fw" x1="40" y1="40" x2="360" y2="260" gradientUnits="userSpaceOnUse">
           <stop stopColor="#fff" stopOpacity=".95" />
-          <stop offset=".55" stopColor="rgb(232,108,28)" stopOpacity=".75" />
-          <stop offset="1" stopColor="rgb(56,116,168)" stopOpacity=".8" />
+          <stop offset=".55" stopColor="rgb(148,197,242)" stopOpacity=".85" />
+          <stop offset="1" stopColor="rgb(86,146,204)" stopOpacity=".8" />
         </linearGradient>
         <filter id="fb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" /></filter>
       </defs>
-      <path d="M56 70l62 150 82-110 82 110 62-150" stroke="rgb(56,116,168)" strokeOpacity=".28" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" filter="url(#fb)" />
+      <path d="M56 70l62 150 82-110 82 110 62-150" stroke="rgb(86,146,204)" strokeOpacity=".32" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" filter="url(#fb)" />
       <path d="M56 70l62 150 82-110 82 110 62-150" stroke="url(#fw)" strokeWidth="38" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M56 62l62 150 82-110 82 110 62-150" stroke="#fff" strokeOpacity=".55" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
