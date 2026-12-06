@@ -35,7 +35,7 @@ export function Header() {
           {HEADER_NAV.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             return (
-              <Link key={item.href} href={item.href} className="relative rounded-full px-4 py-2.5 text-[0.9rem] text-fg/70 transition-colors hover:text-fg">
+              <Link key={item.href} href={item.href} className="relative rounded-full px-4 py-2.5 text-[0.9rem] text-fg/70 transition-all duration-300 hover:bg-white/[0.06] hover:text-fg">
                 {active && (
                   <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-white/10 shadow-[inset_0_1px_0_rgb(255_255_255/.2)]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
                 )}
@@ -49,7 +49,7 @@ export function Header() {
           <ThemeToggle />
           <Link
             href="/contact"
-            className="group inline-flex h-10 items-center gap-2 rounded-full bg-white pl-5 pr-4 text-sm font-medium text-bg transition-shadow duration-500 hover:shadow-[0_0_24px_rgb(var(--mint)/.28)]"
+            className="group inline-flex h-10 items-center gap-2 rounded-full bg-white pl-5 pr-4 text-sm font-medium text-bg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgb(var(--mint)/.28)]"
           >
             <span className="hidden sm:inline">Discuss Your Project</span>
             <span className="sm:hidden">Let&apos;s talk</span>

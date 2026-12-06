@@ -56,5 +56,5 @@ function Col({ title, children, className }: { title: string; children: React.Re
   );
 }
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link href={href} className="text-fg/70 transition-colors hover:text-mint">{children}</Link>;
+  return <Link href={href} className="inline-block text-fg/70 transition-all duration-300 hover:translate-x-1 hover:text-mint">{children}</Link>;
 }

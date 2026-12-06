@@ -33,10 +33,10 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
       title={light ? "Dark mode" : "Light mode"}
-      className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-fg/80 transition-colors hover:bg-white/15 hover:text-fg"
+      className="group grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-fg/80 transition-all duration-300 hover:scale-105 hover:bg-white/15 hover:text-fg active:scale-95"
     >
       {mounted ? (
-        light ? <Moon className="h-4 w-4" strokeWidth={1.8} /> : <Sun className="h-4 w-4" strokeWidth={1.8} />
+        light ? <Moon className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" strokeWidth={1.8} /> : <Sun className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" strokeWidth={1.8} />
       ) : (
         <Sun className="h-4 w-4 opacity-50" strokeWidth={1.8} />
       )}

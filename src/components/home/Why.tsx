@@ -23,11 +23,11 @@ export function Why() {
             const Icon = ICONS[i];
             return (
               <Reveal key={w.title} delay={(i % 3) * 0.08} className={`${SPAN[i]} ${i === 4 ? "sm:col-span-2" : ""}`}>
-                <Glass sheen className="relative h-full overflow-hidden rounded-[1.75rem]">
+                <Glass sheen className="group relative h-full overflow-hidden rounded-[1.75rem]">
                   {/* oversized faint icon as texture */}
-                  <Icon aria-hidden strokeWidth={0.8} className="pointer-events-none absolute -bottom-6 -right-6 h-44 w-44 text-white/[0.05]" />
+                  <Icon aria-hidden strokeWidth={0.8} className="pointer-events-none absolute -bottom-6 -right-6 h-44 w-44 text-white/[0.05] transition-all duration-700 group-hover:scale-110 group-hover:text-white/[0.09]" />
                   <div className="relative flex h-full min-h-[240px] flex-col justify-between p-7 sm:p-8">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-mint">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-mint transition-all duration-500 group-hover:scale-105 group-hover:border-mint/40">
                       <Icon className="h-6 w-6" strokeWidth={1.5} />
                     </span>
                     <div>

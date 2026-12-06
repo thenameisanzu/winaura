@@ -23,7 +23,7 @@ export default function PackagesPage() {
                 {/* featured tier gets a subtle logo orange/blue rim */}
                 <div className={t.featured ? "rounded-[2rem] bg-gradient-to-b from-mint/45 via-sky/35 to-white/15 p-px shadow-[0_0_40px_-20px_rgb(var(--mint)/.25)]" : ""}>
                   <div className={t.featured ? "h-full rounded-[calc(2rem-1px)] bg-bg" : "h-full"}>
-                  <Glass strong={t.featured} className="flex h-full flex-col rounded-[2rem] p-7 sm:p-9">
+                  <Glass sheen strong={t.featured} className="flex h-full flex-col rounded-[2rem] p-7 sm:p-9">
                     <div className="flex items-center justify-between">
                       <h2 className="text-3xl font-medium tracking-[-0.04em]">{t.name}</h2>
                     </div>

@@ -1,4 +1,4 @@
-import { Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { AddressIcon, CallIcon, MailIcon, WebsiteIcon, WhatsAppIcon } from "@/components/ui/ContactIcons";
 import { pageMeta } from "@/lib/seo";
 import { CONTACT } from "@/data/content";
 import { SITE } from "@/data/site";
@@ -13,11 +13,11 @@ export const metadata = pageMeta("/contact");
 export default function ContactPage() {
   // Rows driven by data/site.ts
   const details = [
-    { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-    { icon: Phone, label: "Phone", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
-    { icon: MessageCircle, label: "WhatsApp", value: SITE.phone, href: `https://wa.me/${SITE.phoneRaw}` },
-    { icon: Globe, label: "Website", value: "winauraglobal.com", href: SITE.url },
-    { icon: MapPin, label: "Address", value: SITE.address },
+    { icon: MailIcon, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: CallIcon, label: "Phone", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.phone, href: `https://wa.me/${SITE.phoneRaw}` },
+    { icon: WebsiteIcon, label: "Website", value: "winauraglobal.com", href: SITE.url },
+    { icon: AddressIcon, label: "Address", value: SITE.address },
   ];
 
   return (
@@ -37,7 +37,9 @@ export default function ContactPage() {
                   {details.map((d) => {
                     const body = (
                       <>
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/12 bg-white/[0.05] text-mint transition-colors group-hover:bg-mint group-hover:text-bg"><d.icon className="h-[18px] w-[18px]" /></span>
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-105">
+                          <d.icon className="h-9 w-9 drop-shadow-sm" />
+                        </span>
                         <span className="min-w-0">
                           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-fg/40">{d.label}</span>
                           <span className="mt-0.5 block break-words text-[0.95rem]">{d.value}</span>

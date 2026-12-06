@@ -24,8 +24,8 @@ export function Button({ href, children, variant = "primary", className, type = 
     "group relative inline-flex h-[52px] select-none items-center gap-3 rounded-full pl-6 pr-2 text-[0.95rem] font-medium transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] active:scale-[.97] disabled:pointer-events-none disabled:opacity-60";
   const styles =
     variant === "primary"
-      ? "bg-white text-bg shadow-[0_0_0_1px_rgb(255_255_255/.4),0_10px_40px_-8px_rgb(var(--mint)/.45)] hover:shadow-[0_0_0_1px_rgb(255_255_255/.6),0_14px_56px_-6px_rgb(var(--mint)/.7)]"
-      : "glass text-fg hover:bg-white/10";
+      ? "bg-white text-bg shadow-[0_0_0_1px_rgb(255_255_255/.4),0_10px_40px_-8px_rgb(var(--mint)/.35)] hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgb(255_255_255/.6),0_14px_48px_-6px_rgb(var(--mint)/.55)]"
+      : "glass text-fg hover:-translate-y-0.5 hover:bg-white/10";
   const chip =
     variant === "primary"
       ? "bg-bg text-white"

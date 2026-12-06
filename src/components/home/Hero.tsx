@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HOME } from "@/data/content";
 import { SERVICES } from "@/data/services";
 import { Words } from "@/components/ui/Words";
@@ -46,12 +47,13 @@ export function Hero() {
           {/* capability chips */}
           <div className="mt-12 flex max-w-3xl flex-wrap items-center justify-center gap-2">
             {SERVICES.map((s) => (
-              <span
+              <Link
                 key={s.slug}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[12px] text-fg/70"
+                href={`/services/${s.slug}`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[12px] text-fg/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/45 hover:bg-white/[0.09] hover:text-fg"
               >
                 <ServiceIcon name={s.icon} className="h-3.5 w-3.5 text-mint" /> {s.short}
-              </span>
+              </Link>
             ))}
           </div>
         </Reveal>

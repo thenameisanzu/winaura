@@ -33,7 +33,9 @@ export function ServicesBento() {
                     {/* illustration */}
                     <div className={`relative h-[250px] shrink-0 overflow-hidden rounded-t-[2rem] sm:h-[270px] ${wide ? "lg:h-auto lg:min-h-[300px] lg:flex-1 lg:rounded-l-none lg:rounded-r-[2rem]" : ""}`}>
                       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(255_255_255/.07),transparent_70%)]" />
-                      <ServiceVisual slug={s.slug} />
+                      <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]">
+                        <ServiceVisual slug={s.slug} />
+                      </div>
                     </div>
                     {/* copy */}
                     <div className={`flex flex-1 flex-col justify-between gap-8 p-6 sm:p-8 ${wide ? "lg:max-w-[420px]" : ""}`}>
