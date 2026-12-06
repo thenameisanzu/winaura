@@ -6,7 +6,7 @@ import Link from "next/link";
  */
 export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white p-1 ${className}`}>
+    <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-[#ffffff] p-1 ring-1 ring-white/15 ${className}`}>
       <Image src="/logo-mark.png" alt="" width={64} height={64} className="h-full w-full object-contain" aria-hidden />
     </span>
   );

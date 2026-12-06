@@ -17,13 +17,13 @@ export function Backdrop() {
       />
       <div
         className="absolute -bottom-[35%] left-[10%] h-[80vmax] w-[80vmax] animate-drift [animation-delay:-12s]"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--mint) / .08), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, rgb(var(--orange) / .045), transparent)" }}
       />
       {/* dot grid, fading toward the edges */}
       <div
         className="absolute inset-0 opacity-[.55]"
         style={{
-          backgroundImage: "radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgb(var(--ink) / .09) 1px, transparent 1px)",
           backgroundSize: "34px 34px",
           maskImage: "radial-gradient(ellipse 80% 60% at 50% 30%, #000 10%, transparent 75%)",
           WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 30%, #000 10%, transparent 75%)",

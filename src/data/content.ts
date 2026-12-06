@@ -35,11 +35,11 @@ export const WHY = [
 ];
 
 export const PROCESS = [
-  { title: "Discover", text: "Understand your business, audience, requirements and desired outcomes.", cmd: "discover --business --audience --goals", out: "requirements understood" },
-  { title: "Plan", text: "Define scope, priorities, responsibilities, deliverables and timeline.", cmd: "plan --scope --deliverables --timeline", out: "roadmap agreed" },
-  { title: "Create", text: "Design, develop or configure the agreed solution, with reviews at appropriate stages.", cmd: "create --design --develop --review", out: "solution built and reviewed" },
-  { title: "Launch", text: "Test, refine and prepare the solution for release or handover.", cmd: "launch --test --refine --handover", out: "live and handed over" },
-  { title: "Improve", text: "Provide agreed support and identify opportunities for further development.", cmd: "improve --support --next-steps", out: "growth opportunities identified" },
+  { title: "Discover", text: "Understand your business, audience, requirements and desired outcomes." },
+  { title: "Plan", text: "Define scope, priorities, responsibilities, deliverables and timeline." },
+  { title: "Create", text: "Design, develop or configure the agreed solution, with reviews at appropriate stages." },
+  { title: "Launch", text: "Test, refine and prepare the solution for release or handover." },
+  { title: "Improve", text: "Provide agreed support and identify opportunities for further development." },
 ];
 
 export const EXPECT = [

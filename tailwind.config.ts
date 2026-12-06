@@ -8,6 +8,7 @@ const config: Config = {
       colors: {
         bg: "rgb(var(--bg) / <alpha-value>)",
         fg: "rgb(var(--fg) / <alpha-value>)",
+        white: "rgb(var(--ink) / <alpha-value>)",
         mint: "rgb(var(--mint) / <alpha-value>)",
         sky: "rgb(var(--cyan) / <alpha-value>)",
         violet: "rgb(var(--violet) / <alpha-value>)",
