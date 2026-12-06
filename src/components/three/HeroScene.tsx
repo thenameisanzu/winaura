@@ -27,16 +27,16 @@ function useBackdropTexture() {
     for (let x = 0; x <= W; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
     for (let y = 0; y <= H; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
 
-    // luminous vertical bars (white core, coloured falloff)
+    // subtle vertical bars (mostly white/neutral with restrained logo orange & blue)
     const bars: [number, number, string][] = [
-      [150, 22, "79,242,192"], [265, 8, "255,255,255"], [372, 40, "56,189,248"],
-      [470, 10, "255,255,255"], [560, 26, "124,108,255"], [655, 8, "255,255,255"],
-      [745, 46, "79,242,192"], [850, 14, "255,255,255"], [940, 28, "56,189,248"],
+      [150, 22, "232,108,28"], [265, 8, "255,255,255"], [372, 40, "56,116,168"],
+      [470, 10, "255,255,255"], [560, 26, "16,54,88"], [655, 8, "255,255,255"],
+      [745, 46, "232,108,28"], [850, 14, "255,255,255"], [940, 28, "56,116,168"],
     ];
     for (const [x, w, rgb] of bars) {
       const grad = g.createLinearGradient(x - w * 2.4, 0, x + w * 2.4, 0);
       grad.addColorStop(0, `rgba(${rgb},0)`);
-      grad.addColorStop(0.5, `rgba(${rgb},.7)`);
+      grad.addColorStop(0.5, `rgba(${rgb},.42)`);
       grad.addColorStop(1, `rgba(${rgb},0)`);
       g.fillStyle = grad;
       g.fillRect(x - w * 2.4, 0, w * 4.8, H);
@@ -147,10 +147,10 @@ export default function HeroScene({ active, mobile, onReady }: { active: boolean
     >
       {/* studio lighting built from emissive panels – gives the glass crisp reflections */}
       <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={7} color="#ffffff" position={[-5, 3, 3]} scale={[7, 2, 1]} />
-        <Lightformer form="rect" intensity={6} color="#4ff2c0" position={[5, -1, 3]} scale={[2, 7, 1]} />
-        <Lightformer form="rect" intensity={4} color="#7c6cff" position={[0, -4, 2]} scale={[8, 1.5, 1]} />
-        <Lightformer form="ring" intensity={3} color="#38bdf8" position={[0, 4, -4]} scale={4} />
+        <Lightformer form="rect" intensity={6} color="#ffffff" position={[-5, 3, 3]} scale={[7, 2, 1]} />
+        <Lightformer form="rect" intensity={3.2} color="#e86c1c" position={[5, -1, 3]} scale={[2, 7, 1]} />
+        <Lightformer form="rect" intensity={2.6} color="#103658" position={[0, -4, 2]} scale={[8, 1.5, 1]} />
+        <Lightformer form="ring" intensity={2.4} color="#3874a8" position={[0, 4, -4]} scale={4} />
       </Environment>
       <Wall />
       <GlassW mobile={mobile} />

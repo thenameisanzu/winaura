@@ -31,7 +31,7 @@ export function SeoVisual() {
             key={r.id}
             layout
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-            className={`rounded-xl border p-3 ${r.mine ? "border-mint/50 bg-mint/[0.08] shadow-[0_0_30px_-8px_rgb(var(--mint)/.6)]" : "border-white/10 bg-white/[0.04]"}`}
+            className={`rounded-xl border p-3 ${r.mine ? "border-mint/40 bg-mint/[0.06] shadow-[0_0_20px_-10px_rgb(var(--mint)/.35)]" : "border-white/10 bg-white/[0.04]"}`}
           >
             <p className={`font-mono text-[9.5px] ${r.mine ? "text-mint" : "text-fg/45"}`}>{r.domain}</p>
             <div className={`mt-1.5 h-2 w-[70%] rounded ${r.mine ? "bg-white/80" : "bg-white/30"}`} />

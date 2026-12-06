@@ -20,8 +20,8 @@ export default function PackagesPage() {
           <div className="grid items-stretch gap-4 lg:grid-cols-3">
             {PACKAGES.tiers.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.1}>
-                {/* featured tier gets a mint/sky gradient rim */}
-                <div className={t.featured ? "rounded-[2rem] bg-gradient-to-b from-mint/70 via-sky/30 to-violet/40 p-px shadow-[0_0_80px_-20px_rgb(var(--mint)/.5)]" : ""}>
+                {/* featured tier gets a subtle logo orange/blue rim */}
+                <div className={t.featured ? "rounded-[2rem] bg-gradient-to-b from-mint/45 via-sky/35 to-white/15 p-px shadow-[0_0_40px_-20px_rgb(var(--mint)/.25)]" : ""}>
                   <div className={t.featured ? "h-full rounded-[calc(2rem-1px)] bg-bg" : "h-full"}>
                   <Glass strong={t.featured} className="flex h-full flex-col rounded-[2rem] p-7 sm:p-9">
                     <div className="flex items-center justify-between">

@@ -19,7 +19,7 @@ export function BrandVisual() {
         </div>
         {/* palette */}
         <div className="flex h-10 overflow-hidden rounded-xl border border-white/10">
-          {["#ffffff", "rgb(79,242,192)", "rgb(56,189,248)", "rgb(124,108,255)", "#05080d"].map((c) => <i key={c} className="flex-1" style={{ background: c }} />)}
+          {["#ffffff", "#e86c1c", "#3874a8", "#003050", "#070a0f"].map((c) => <i key={c} className="flex-1" style={{ background: c }} />)}
         </div>
       </div>
     </div>

@@ -46,7 +46,7 @@ export function Header() {
 
         <Link
           href="/contact"
-          className="group inline-flex h-10 items-center gap-2 rounded-full bg-white pl-5 pr-4 text-sm font-medium text-bg transition-shadow duration-500 hover:shadow-[0_0_36px_rgb(var(--mint)/.55)]"
+          className="group inline-flex h-10 items-center gap-2 rounded-full bg-white pl-5 pr-4 text-sm font-medium text-bg transition-shadow duration-500 hover:shadow-[0_0_24px_rgb(var(--mint)/.28)]"
         >
           <span className="hidden sm:inline">Discuss Your Project</span>
           <span className="sm:hidden">Let&apos;s talk</span>

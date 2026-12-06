@@ -17,7 +17,7 @@ export function CTABand({
         <Glass strong className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[2rem] px-6 py-16 text-center sm:rounded-[2.75rem] sm:px-12 sm:py-24 lg:py-28">
           {/* horizon glow */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
-            style={{ background: "radial-gradient(ellipse 60% 100% at 50% 110%, rgb(var(--mint) / .35), rgb(var(--cyan) / .12) 50%, transparent 75%)" }} />
+            style={{ background: "radial-gradient(ellipse 60% 100% at 50% 110%, rgb(var(--mint) / .14), rgb(var(--cyan) / .10) 50%, transparent 75%)" }} />
           <p className="label relative">Start a conversation</p>
           <Words text={title} className="h2 relative mx-auto mt-7 max-w-3xl" />
           <p className="lead relative mx-auto mt-6 max-w-xl">{text}</p>
