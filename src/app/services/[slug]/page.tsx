@@ -89,7 +89,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
                       src="/images/ai-book-cover.jpg"
                       alt={AI_LEARNING.book.title}
                       fill
-                      unoptimized
+                      quality={88}
                       sizes="180px"
                       className="object-cover"
                     />

@@ -30,19 +30,18 @@ export function Logo({ className, showText = true }: { className?: string; showT
       <Image
         src="/logo-full-dark.png"
         alt="WinAura Technologies"
-        width={1370}
-        height={326}
+        width={640}
+        height={152}
         priority
-        unoptimized
+        quality={90}
         className="h-6 w-auto object-contain sm:h-10 [.light_&]:hidden"
       />
       <Image
         src="/logo-full.png"
         alt="WinAura Technologies"
-        width={1720}
-        height={374}
-        priority
-        unoptimized
+        width={640}
+        height={139}
+        quality={90}
         className="hidden h-6 w-auto object-contain sm:h-10 [.light_&]:block"
       />
     </Link>

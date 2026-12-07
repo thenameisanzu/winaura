@@ -45,7 +45,7 @@ export function Why() {
                       src={IMAGES[i]}
                       alt=""
                       fill
-                      unoptimized
+                      quality={85}
                       sizes="(max-width: 1024px) 92vw, 40vw"
                       className="object-cover object-right opacity-80 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 [.light_&]:hidden"
                     />
@@ -53,7 +53,7 @@ export function Why() {
                       src={LIGHT_IMAGES[i]}
                       alt=""
                       fill
-                      unoptimized
+                      quality={85}
                       sizes="(max-width: 1024px) 92vw, 40vw"
                       className="hidden object-cover object-right opacity-90 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 [.light_&]:block"
                     />

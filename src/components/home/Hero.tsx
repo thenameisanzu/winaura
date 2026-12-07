@@ -23,7 +23,7 @@ export function Hero() {
           alt=""
           fill
           priority
-          unoptimized
+          quality={88}
           sizes="100vw"
           className="object-cover object-center opacity-85 mix-blend-screen [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:hidden"
         />
@@ -31,8 +31,7 @@ export function Hero() {
           src="/images/winauraimg-light/hero-bg.jpg"
           alt=""
           fill
-          priority
-          unoptimized
+          quality={88}
           sizes="100vw"
           className="hidden object-cover object-center opacity-90 mix-blend-multiply [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:block"
         />
@@ -51,8 +50,7 @@ export function Hero() {
             src="/images/hero-aura.jpg"
             alt=""
             fill
-            priority
-            unoptimized
+            quality={85}
             sizes="260px"
             className="object-cover object-center opacity-80 mix-blend-screen [mask-image:radial-gradient(circle_at_55%_45%,#000_22%,transparent_74%)] [.light_&]:hidden"
           />
@@ -60,8 +58,7 @@ export function Hero() {
             src="/images/winauraimg-light/hero-aura.jpg"
             alt=""
             fill
-            priority
-            unoptimized
+            quality={85}
             sizes="260px"
             className="hidden object-cover object-center opacity-85 mix-blend-multiply [mask-image:radial-gradient(circle_at_55%_45%,#000_22%,transparent_74%)] [.light_&]:block"
           />
@@ -73,8 +70,7 @@ export function Hero() {
             src="/images/hero-web.jpg"
             alt=""
             fill
-            priority
-            unoptimized
+            quality={85}
             sizes="290px"
             className="object-cover object-center opacity-75 mix-blend-screen [mask-image:radial-gradient(circle_at_45%_55%,#000_22%,transparent_74%)] [.light_&]:hidden"
           />
@@ -82,8 +78,7 @@ export function Hero() {
             src="/images/winauraimg-light/hero-web.jpg"
             alt=""
             fill
-            priority
-            unoptimized
+            quality={85}
             sizes="290px"
             className="hidden object-cover object-center opacity-80 mix-blend-multiply [mask-image:radial-gradient(circle_at_45%_55%,#000_22%,transparent_74%)] [.light_&]:block"
           />

@@ -23,7 +23,7 @@ export function ServicesBento() {
           <Reveal delay={0.15}><p className="lead mt-6 max-w-2xl">{HOME.shaped}</p></Reveal>
         </SectionHead>
 
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
           {SERVICES.map((s, i) => {
             const wide = i === SERVICES.length - 1;
             return (
@@ -31,7 +31,7 @@ export function ServicesBento() {
                 <Glass sheen className="h-full rounded-[2rem]">
                   <Link href={`/services/${s.slug}`} className={`group flex h-full flex-col ${wide ? "lg:flex-row-reverse" : ""}`}>
                     {/* illustration */}
-                    <div className={`relative h-[250px] shrink-0 overflow-hidden rounded-t-[2rem] sm:h-[270px] ${wide ? "lg:h-auto lg:min-h-[300px] lg:flex-1 lg:rounded-l-none lg:rounded-r-[2rem]" : ""}`}>
+                    <div className={`relative h-[240px] shrink-0 overflow-hidden rounded-t-[2rem] sm:h-[260px] ${wide ? "lg:h-auto lg:min-h-[300px] lg:flex-1 lg:rounded-l-none lg:rounded-r-[2rem]" : ""}`}>
                       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(255_255_255/.07),transparent_70%)]" />
                       <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]">
                         <ServiceVisual slug={s.slug} />

@@ -95,7 +95,7 @@ export function ServiceVisual({
           src={item.src}
           alt={item.alt}
           fill
-          unoptimized
+          quality={85}
           sizes="(max-width: 1024px) 92vw, 45vw"
           className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03] [.light_&]:hidden"
         />
@@ -103,7 +103,7 @@ export function ServiceVisual({
           src={item.lightSrc}
           alt={item.alt}
           fill
-          unoptimized
+          quality={85}
           sizes="(max-width: 1024px) 92vw, 45vw"
           className="hidden object-cover object-center transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03] [.light_&]:block"
         />

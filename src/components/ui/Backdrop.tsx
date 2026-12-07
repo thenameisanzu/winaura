@@ -4,21 +4,15 @@ import { motion } from "framer-motion";
 
 const PARTICLES = [
   { x: "8%", y: "14%", s: 3.5, c: "var(--mint)", d: 9, delay: 0 },
-  { x: "18%", y: "42%", s: 3, c: "var(--cyan)", d: 12, delay: 1.2 },
-  { x: "26%", y: "78%", s: 4, c: "var(--orange)", d: 11, delay: 0.4 },
-  { x: "34%", y: "24%", s: 2.5, c: "var(--mint)", d: 14, delay: 2.1 },
-  { x: "42%", y: "62%", s: 3.5, c: "var(--cyan)", d: 10, delay: 1.5 },
-  { x: "52%", y: "18%", s: 3, c: "var(--orange)", d: 13, delay: 0.8 },
-  { x: "58%", y: "84%", s: 3.5, c: "var(--mint)", d: 11, delay: 2.4 },
+  { x: "22%", y: "44%", s: 3, c: "var(--cyan)", d: 12, delay: 1.2 },
+  { x: "28%", y: "78%", s: 4, c: "var(--orange)", d: 11, delay: 0.4 },
+  { x: "44%", y: "22%", s: 2.5, c: "var(--mint)", d: 14, delay: 2.1 },
+  { x: "52%", y: "66%", s: 3.5, c: "var(--cyan)", d: 10, delay: 1.5 },
   { x: "66%", y: "36%", s: 4, c: "var(--cyan)", d: 9.5, delay: 0.3 },
-  { x: "74%", y: "68%", s: 3, c: "var(--orange)", d: 12.5, delay: 1.7 },
-  { x: "82%", y: "22%", s: 3.5, c: "var(--mint)", d: 10.5, delay: 0.9 },
-  { x: "89%", y: "52%", s: 2.5, c: "var(--cyan)", d: 13.5, delay: 2.0 },
-  { x: "93%", y: "80%", s: 4, c: "var(--orange)", d: 11.5, delay: 0.6 },
-  { x: "12%", y: "66%", s: 3, c: "var(--cyan)", d: 12, delay: 1.9 },
-  { x: "47%", y: "44%", s: 2.5, c: "var(--mint)", d: 14, delay: 0.2 },
-  { x: "71%", y: "12%", s: 3.5, c: "var(--orange)", d: 10, delay: 1.1 },
-  { x: "22%", y: "90%", s: 3, c: "var(--mint)", d: 11, delay: 2.6 },
+  { x: "76%", y: "72%", s: 3, c: "var(--orange)", d: 12.5, delay: 1.7 },
+  { x: "86%", y: "24%", s: 3.5, c: "var(--mint)", d: 10.5, delay: 0.9 },
+  { x: "91%", y: "58%", s: 2.5, c: "var(--cyan)", d: 13.5, delay: 2.0 },
+  { x: "14%", y: "86%", s: 3, c: "var(--orange)", d: 11, delay: 2.6 },
 ] as const;
 
 /**

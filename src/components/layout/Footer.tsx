@@ -33,8 +33,8 @@ export function Footer() {
   return (
     <footer className="relative z-10 px-3 pb-[calc(6.5rem+var(--safe-bottom))] sm:px-6 lg:pb-8">
       <Glass className="mx-auto max-w-[1280px] rounded-[2rem] px-6 py-12 sm:rounded-[2.5rem] sm:px-12 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-8">
+          <div className="md:col-span-3 lg:col-span-4">
             <Logo />
             <p className="mt-8 text-2xl font-medium leading-tight tracking-[-0.03em]">{SITE.tagline}</p>
             <p className="mt-4 max-w-sm text-fg/55">Technology, creative and digital solutions for businesses in India and around the world.</p>

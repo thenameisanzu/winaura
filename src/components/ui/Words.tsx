@@ -23,10 +23,10 @@ export function Words({ text, className, delay = 0, immediate = false, as = "h2"
     chunk.split(/\s+/).filter(Boolean).forEach((word) => tokens.push({ word, accent }));
   });
 
-  const container = { hidden: {}, show: { transition: { staggerChildren: 0.055, delayChildren: delay } } };
+  const container = { hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: delay } } };
   const word = {
-    hidden: { y: "105%", opacity: 0, filter: "blur(8px)" },
-    show: { y: "0%", opacity: 1, filter: "blur(0px)", transition: { duration: 0.95, ease: EASE } },
+    hidden: { y: "105%", opacity: 0 },
+    show: { y: "0%", opacity: 1, transition: { duration: 0.7, ease: EASE } },
   };
 
   return (
