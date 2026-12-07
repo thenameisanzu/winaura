@@ -25,16 +25,25 @@ export function Logo({ className, showText = true }: { className?: string; showT
     <Link
       href="/"
       aria-label="Winaura Technologies – home"
-      className={`group inline-flex shrink-0 items-center rounded-full bg-[#ffffff]/95 px-4 py-1.5 shadow-sm ring-1 ring-white/20 transition-transform duration-500 hover:scale-[1.03] [.light_&]:bg-transparent [.light_&]:px-1 [.light_&]:shadow-none [.light_&]:ring-0 ${className ?? ""}`}
+      className={`group inline-flex shrink-0 items-center px-2 py-0.5 transition-transform duration-500 hover:scale-[1.03] ${className ?? ""}`}
     >
+      <Image
+        src="/logo-full-dark.png"
+        alt="WinAura Technologies"
+        width={1744}
+        height={338}
+        priority
+        unoptimized
+        className="h-9 w-auto object-contain sm:h-10 [.light_&]:hidden"
+      />
       <Image
         src="/logo-full.png"
         alt="WinAura Technologies"
-        width={1878}
-        height={358}
+        width={1744}
+        height={338}
         priority
         unoptimized
-        className="h-9 w-auto object-contain sm:h-11"
+        className="hidden h-9 w-auto object-contain sm:h-10 [.light_&]:block"
       />
     </Link>
   );

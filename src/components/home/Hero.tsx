@@ -21,6 +21,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
+        {/* Dark mode: unified obsidian glassmorphism background */}
         <Image
           src="/images/hero-bg.jpg"
           alt=""
@@ -28,10 +29,20 @@ export function Hero() {
           priority
           unoptimized
           sizes="100vw"
-          className="object-cover object-center opacity-85 mix-blend-screen [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:opacity-25 [.light_&]:mix-blend-multiply"
+          className="object-cover object-center opacity-85 mix-blend-screen [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:hidden"
+        />
+        {/* Light mode: crisp transparent sky-blue & orange glassmorphism background */}
+        <Image
+          src="/images/hero-bg-light.png"
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="hidden object-cover object-center opacity-65 [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:block"
         />
         {/* Soft center readability scrim + seamless bottom fade */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_48%,rgb(var(--bg)/0.68)_0%,transparent_100%)] [.light_&]:bg-[radial-gradient(ellipse_62%_52%_at_50%_48%,rgb(var(--bg)/0.8)_0%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_48%,rgb(var(--bg)/0.68)_0%,transparent_100%)] [.light_&]:bg-[radial-gradient(ellipse_56%_48%_at_50%_48%,rgb(var(--bg)/0.75)_0%,transparent_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
       </div>
 

@@ -4,7 +4,6 @@ import { ServicesBento } from "@/components/home/ServicesBento";
 import { Why } from "@/components/home/Why";
 import { ProcessScroll } from "@/components/home/ProcessScroll";
 import { Audience } from "@/components/home/Audience";
-import { InsightsPreview } from "@/components/home/InsightsPreview";
 import { CTABand } from "@/components/ui/CTABand";
 
 export const metadata = pageMeta("/");
@@ -18,7 +17,6 @@ export default function HomePage() {
       <Why />
       <div className="py-10 lg:py-0"><ProcessScroll /></div>
       <Audience />
-      <InsightsPreview />
       <CTABand />
     </>
   );

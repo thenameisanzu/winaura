@@ -9,28 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Words } from "@/components/ui/Words";
 import { cn, EASE } from "@/lib/utils";
 
-const STAGE_META = [
-  {
-    icon: Compass,
-    chips: ["Business Goals", "Audience Clarity", "Requirement Audit"],
-  },
-  {
-    icon: FileText,
-    chips: ["Defined Scope", "Clear Milestones", "Solution Architecture"],
-  },
-  {
-    icon: Layers,
-    chips: ["Design & Build", "Stage Reviews", "Quality Craft"],
-  },
-  {
-    icon: Rocket,
-    chips: ["Thorough Testing", "Performance Check", "Smooth Handover"],
-  },
-  {
-    icon: TrendingUp,
-    chips: ["Agreed Support", "Continuous Refinement", "Scale & Growth"],
-  },
-] as const;
+const STAGE_ICONS = [Compass, FileText, Layers, Rocket, TrendingUp] as const;
 
 /**
  * Our process.
@@ -99,7 +78,7 @@ export function ProcessScroll({
         <Words text={heading} className={showLabel ? "h2 mt-6" : "h2"} />
         <ol className="mt-10 space-y-3">
           {PROCESS.map((p, i) => {
-            const Icon = STAGE_META[i].icon;
+            const Icon = STAGE_ICONS[i];
             return (
               <Reveal key={p.title} y={20}>
                 <Glass as="li" className="rounded-[1.75rem] p-6">
@@ -111,16 +90,6 @@ export function ProcessScroll({
                   </div>
                   <h3 className="h3 mt-3">{p.title}</h3>
                   <p className="mt-2 leading-relaxed text-fg/65">{p.text}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {STAGE_META[i].chips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="rounded-full border border-fg/10 bg-fg/[0.03] px-2.5 py-1 text-[11px] text-fg/65"
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
                 </Glass>
               </Reveal>
             );
@@ -134,8 +103,7 @@ export function ProcessScroll({
 /** Executive stage card with animated stage illustration, deliverables & interactive progress. */
 function StageCard({ active, onSelect }: { active: number; onSelect: (i: number) => void }) {
   const stage = PROCESS[active];
-  const meta = STAGE_META[active];
-  const Icon = meta.icon;
+  const Icon = STAGE_ICONS[active];
 
   return (
     <Glass strong className="relative overflow-hidden rounded-[2rem]">
@@ -184,18 +152,6 @@ function StageCard({ active, onSelect }: { active: number; onSelect: (i: number)
               <p className="mt-4 max-w-md text-base leading-relaxed text-fg/70 sm:text-lg">
                 {stage.text}
               </p>
-
-              {/* Deliverables / focus chips */}
-              <div className="mt-6 flex flex-wrap gap-2">
-                {meta.chips.map((chip) => (
-                  <span
-                    key={chip}
-                    className="rounded-full border border-fg/10 bg-fg/[0.04] px-3 py-1 text-xs font-medium text-fg/75"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
             </motion.div>
           </AnimatePresence>
         </div>

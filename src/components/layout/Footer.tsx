@@ -40,7 +40,6 @@ export function Footer() {
               </span>
               <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 text-[rgb(var(--orange))] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
             </a>
-            <p className="max-w-[16rem] text-sm leading-relaxed text-fg/45">{SITE.address}</p>
           </Col>
         </div>
 
