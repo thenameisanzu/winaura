@@ -34,7 +34,7 @@ export function Logo({ className, showText = true }: { className?: string; showT
         height={338}
         priority
         unoptimized
-        className="h-7 w-auto object-contain sm:h-10 [.light_&]:hidden"
+        className="h-6 w-auto object-contain sm:h-10 [.light_&]:hidden"
       />
       <Image
         src="/logo-full.png"
@@ -43,7 +43,7 @@ export function Logo({ className, showText = true }: { className?: string; showT
         height={338}
         priority
         unoptimized
-        className="hidden h-7 w-auto object-contain sm:h-10 [.light_&]:block"
+        className="hidden h-6 w-auto object-contain sm:h-10 [.light_&]:block"
       />
     </Link>
   );

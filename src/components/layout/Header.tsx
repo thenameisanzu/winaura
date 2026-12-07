@@ -66,7 +66,7 @@ export function Header() {
           <ThemeToggle />
           <Link
             href="/contact"
-            className="group inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-white pl-3.5 pr-3 text-xs font-medium text-bg shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgb(var(--mint)/.28)] sm:h-10 sm:gap-2 sm:pl-5 sm:pr-4 sm:text-sm"
+            className="group inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-white pl-3 pr-2.5 text-[11px] font-medium text-bg shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgb(var(--mint)/.28)] sm:h-10 sm:gap-2 sm:pl-5 sm:pr-4 sm:text-sm"
           >
             <span>Contact Us</span>
             <span className="h-1.5 w-1.5 rounded-full bg-[rgb(var(--orange))]" />
