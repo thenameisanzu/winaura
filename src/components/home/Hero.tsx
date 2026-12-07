@@ -21,7 +21,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* Dark mode: unified obsidian glassmorphism background */}
+        {/* Desktop & Tablet (md+): full-bleed widescreen */}
         <Image
           src="/images/hero-bg.jpg"
           alt=""
@@ -29,9 +29,8 @@ export function Hero() {
           priority
           unoptimized
           sizes="100vw"
-          className="object-cover object-center opacity-85 mix-blend-screen [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:hidden"
+          className="hidden object-cover object-center opacity-85 mix-blend-screen [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] md:block [.light_&]:!hidden"
         />
-        {/* Light mode: crisp transparent sky-blue & orange glassmorphism background */}
         <Image
           src="/images/hero-bg-light.png"
           alt=""
@@ -39,14 +38,37 @@ export function Hero() {
           priority
           unoptimized
           sizes="100vw"
-          className="hidden object-cover object-center opacity-65 [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:block"
+          className="hidden object-cover object-center opacity-65 [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] md:[.light_&]:block"
         />
+
+        {/* Mobile (< md): fit full 16:9 composition cleanly above/behind copy without cropping left/right */}
+        <div className="relative mx-auto mt-16 aspect-[16/9] w-[112%] -translate-x-[5.5%] md:hidden">
+          <Image
+            src="/images/hero-bg.jpg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-contain object-center opacity-95 mix-blend-screen [mask-image:radial-gradient(ellipse_92%_86%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:hidden"
+          />
+          <Image
+            src="/images/hero-bg-light.png"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="hidden object-contain object-center opacity-80 [mask-image:radial-gradient(ellipse_92%_86%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:block"
+          />
+        </div>
+
         {/* Soft center readability scrim + seamless bottom fade */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_48%,rgb(var(--bg)/0.68)_0%,transparent_100%)] [.light_&]:bg-[radial-gradient(ellipse_56%_48%_at_50%_48%,rgb(var(--bg)/0.75)_0%,transparent_100%)]" />
+        <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_60%_50%_at_50%_48%,rgb(var(--bg)/0.68)_0%,transparent_100%)] md:block [.light_&]:bg-[radial-gradient(ellipse_56%_48%_at_50%_48%,rgb(var(--bg)/0.75)_0%,transparent_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
       </div>
 
-      <div className="container-x relative z-10 flex min-h-svh-safe flex-col items-center justify-center pb-[calc(6.25rem+var(--safe-bottom))] pt-24 text-center sm:pb-28 sm:pt-28 lg:pb-16 lg:pt-28">
+      <div className="container-x relative z-10 flex min-h-svh-safe flex-col items-center justify-center pb-[calc(6.25rem+var(--safe-bottom))] pt-44 text-center sm:pb-28 sm:pt-48 md:pt-28 lg:pb-16 lg:pt-28">
         <Reveal y={10}>
           <Glass className="inline-flex items-center gap-2.5 rounded-full py-1.5 pl-3 pr-3.5 text-[11px] text-fg/80 sm:gap-3 sm:py-2 sm:pl-3.5 sm:pr-4 sm:text-[12px]">
             <span className="relative grid h-2 w-2 place-items-center">
