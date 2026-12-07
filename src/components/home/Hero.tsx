@@ -8,7 +8,7 @@ import { Glass } from "@/components/ui/Glass";
 /**
  * Home hero.
  * Desktop/Tablet (md+): centered 100svh editorial layout over the unified glassmorphism backdrop.
- * Mobile (< md): clean stacked visual above the copy so text never clashes with the artwork.
+ * Mobile (< md): Option 3 — Dual-corner atmospheric 3D blend framing the centered copy.
  */
 export function Hero() {
   return (
@@ -40,32 +40,60 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
       </div>
 
-      <div className="container-x relative z-10 flex min-h-svh-safe flex-col items-center justify-center pb-[calc(6.75rem+var(--safe-bottom))] pt-20 text-center sm:pb-28 sm:pt-24 md:pt-28 lg:pb-16 lg:pt-28">
-        {/* Mobile (< md) dedicated clean visual above copy — zero overlap */}
-        <div
-          aria-hidden="true"
-          className="relative mb-3 aspect-[16/8.5] w-full max-w-sm overflow-hidden md:hidden"
-        >
+      {/* Mobile (< md) Option 3: Dual-corner atmospheric blend */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden md:hidden"
+      >
+        {/* Top-right corner visual */}
+        <div className="absolute -right-8 top-10 h-64 w-64">
           <Image
-            src="/images/hero-bg.jpg"
+            src="/images/hero-aura.jpg"
             alt=""
             fill
             priority
             unoptimized
-            sizes="92vw"
-            className="object-contain object-center opacity-95 mix-blend-screen [mask-image:radial-gradient(ellipse_92%_86%_at_50%_50%,#000_58%,transparent_100%)] [.light_&]:hidden"
+            sizes="260px"
+            className="object-cover object-center opacity-80 mix-blend-screen [mask-image:radial-gradient(circle_at_55%_45%,#000_22%,transparent_74%)] [.light_&]:hidden"
           />
           <Image
-            src="/images/winauraimg-light/hero-bg.jpg"
+            src="/images/winauraimg-light/hero-aura.jpg"
             alt=""
             fill
             priority
             unoptimized
-            sizes="92vw"
-            className="hidden object-contain object-center opacity-95 mix-blend-multiply [mask-image:radial-gradient(ellipse_92%_86%_at_50%_50%,#000_58%,transparent_100%)] [.light_&]:block"
+            sizes="260px"
+            className="hidden object-cover object-center opacity-85 mix-blend-multiply [mask-image:radial-gradient(circle_at_55%_45%,#000_22%,transparent_74%)] [.light_&]:block"
           />
         </div>
 
+        {/* Bottom-left corner visual */}
+        <div className="absolute -left-10 bottom-14 h-60 w-72">
+          <Image
+            src="/images/hero-web.jpg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="290px"
+            className="object-cover object-center opacity-75 mix-blend-screen [mask-image:radial-gradient(circle_at_45%_55%,#000_22%,transparent_74%)] [.light_&]:hidden"
+          />
+          <Image
+            src="/images/winauraimg-light/hero-web.jpg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="290px"
+            className="hidden object-cover object-center opacity-80 mix-blend-multiply [mask-image:radial-gradient(circle_at_45%_55%,#000_22%,transparent_74%)] [.light_&]:block"
+          />
+        </div>
+
+        {/* Soft center readability scrim */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_78%_55%_at_50%_50%,rgb(var(--bg)/0.7)_0%,transparent_100%)]" />
+      </div>
+
+      <div className="container-x relative z-10 flex min-h-svh-safe flex-col items-center justify-evenly pb-[calc(6.75rem+var(--safe-bottom))] pt-24 text-center sm:pb-28 sm:pt-28 md:justify-center lg:pb-16 lg:pt-28">
         <Reveal y={10}>
           <Glass className="inline-flex items-center gap-2.5 rounded-full py-1.5 pl-3 pr-3.5 text-[11px] text-fg/80 sm:gap-3 sm:py-2 sm:pl-3.5 sm:pr-4 sm:text-[12px]">
             <span className="relative grid h-2 w-2 place-items-center">
@@ -85,14 +113,14 @@ export function Hero() {
         />
 
         <Reveal delay={0.45} className="flex flex-col items-center">
-          <p className="mt-3.5 max-w-2xl text-base font-medium tracking-[-0.02em] text-fg/90 sm:mt-5 sm:text-2xl">
+          <p className="mt-2 max-w-2xl text-[1.08rem] font-medium tracking-[-0.02em] text-fg/90 sm:mt-4 sm:text-2xl">
             {HOME.subtitle}
           </p>
-          <p className="mt-2.5 max-w-2xl text-[0.9rem] leading-[1.6] text-fg/65 sm:mt-4 sm:text-[1.12rem] sm:leading-[1.65]">
+          <p className="mt-5 max-w-xl text-[0.95rem] leading-[1.7] text-fg/68 sm:mt-5 sm:max-w-2xl sm:text-[1.12rem] sm:leading-[1.65]">
             {HOME.intro}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:mt-9 sm:gap-4">
             <Button href="/services">Explore Our Services</Button>
             <Button href="/contact" variant="glass">Discuss Your Project</Button>
           </div>

@@ -28,8 +28,12 @@ export default function ServicesPage() {
                   {/* copy (below image on mobile, alternating on desktop) */}
                   <div className="order-2 flex flex-col justify-between gap-10 p-7 sm:p-10 lg:order-none lg:p-12">
                     <div>
-                      <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg/45"><ServiceIcon name={s.icon} className="h-4 w-4 text-mint" /> {s.short}</span>
-                      <h2 className="h2 mt-5 !text-[clamp(1.8rem,3.4vw,2.9rem)]">{s.title}</h2>
+                      <div className="flex items-start gap-4">
+                        <span className="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-fg/12 bg-gradient-to-br from-sky/15 via-fg/[0.04] to-[rgb(var(--orange))]/15 text-mint">
+                          <ServiceIcon name={s.icon} className="h-5 w-5" />
+                        </span>
+                        <h2 className="h2 !text-[clamp(1.8rem,3.4vw,2.9rem)]">{s.title}</h2>
+                      </div>
                       <p className="mt-4 max-w-md text-fg/55">{s.headline}</p>
                       <ul className="mt-6 flex flex-wrap gap-2">
                         {s.items.slice(0, 4).map((it) => <li key={it.title} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-fg/65">{it.title}</li>)}

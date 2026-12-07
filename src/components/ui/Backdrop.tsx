@@ -23,12 +23,13 @@ const PARTICLES = [
 
 /**
  * Fixed page-wide backdrop for both Dark Mode and Light Mode.
- * Combines luminous brand aura blooms, crisp architectural grid lines,
- * micro-dot + diagonal mesh texture, floating brand particles, and fine grain.
+ * Sits at z-0 above body background (while main/header/footer sit at z-10+)
+ * so the architectural grid lines, dot texture, diagonal mesh, aura blooms,
+ * and floating particles are clearly visible in all empty areas.
  */
 export function Backdrop() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* Ambient radial color blooms */}
       <div
         className="absolute -left-[18%] -top-[22%] h-[85vmax] w-[85vmax] animate-drift"
@@ -40,34 +41,34 @@ export function Backdrop() {
       />
       <div
         className="absolute -bottom-[30%] left-[12%] h-[80vmax] w-[80vmax] animate-drift [animation-delay:-12s]"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--orange) / .11), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, rgb(var(--orange) / .12), transparent)" }}
       />
 
-      {/* Full-viewport architectural grid lines (clearly visible in both Dark & Light modes) */}
+      {/* Full-viewport architectural grid lines (subtle, refined visibility) */}
       <div
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgb(var(--fg) / 0.065) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--fg) / 0.065) 1px, transparent 1px)",
+            "linear-gradient(to right, rgb(var(--fg) / 0.032) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--fg) / 0.032) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
         }}
       />
 
-      {/* Subtle micro-dot intersection texture */}
+      {/* Secondary finer sub-grid + dot intersections */}
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: "radial-gradient(rgb(var(--fg) / 0.13) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgb(var(--cyan) / 0.075) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
 
-      {/* Fine diagonal woven texture for Light & Dark depth */}
+      {/* Fine diagonal woven texture */}
       <div
-        className="absolute inset-0 opacity-45"
+        className="absolute inset-0 opacity-25"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(135deg, rgb(var(--fg) / 0.022) 0px, rgb(var(--fg) / 0.022) 1px, transparent 1px, transparent 14px)",
+            "repeating-linear-gradient(135deg, rgb(var(--fg) / 0.02) 0px, rgb(var(--fg) / 0.02) 1px, transparent 1px, transparent 16px)",
         }}
       />
 
@@ -82,12 +83,12 @@ export function Backdrop() {
             width: p.s,
             height: p.s,
             backgroundColor: `rgb(${p.c})`,
-            boxShadow: `0 0 ${p.s * 4}px rgb(${p.c} / 0.65)`,
+            boxShadow: `0 0 ${p.s * 3}px rgb(${p.c} / 0.45)`,
           }}
           animate={{
             y: [0, -24, 0],
             x: [0, idx % 2 === 0 ? 10 : -10, 0],
-            opacity: [0.3, 0.85, 0.3],
+            opacity: [0.2, 0.55, 0.2],
           }}
           transition={{
             duration: p.d,

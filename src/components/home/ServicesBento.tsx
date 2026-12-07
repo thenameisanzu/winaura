@@ -40,10 +40,12 @@ export function ServicesBento() {
                     {/* copy */}
                     <div className={`flex flex-1 flex-col justify-between gap-8 p-6 sm:p-8 ${wide ? "lg:max-w-[420px]" : ""}`}>
                       <div>
-                        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg/45">
-                          <ServiceIcon name={s.icon} className="h-4 w-4 text-mint" /> {s.slug.replace(/-/g, " ")}
-                        </span>
-                        <h3 className="h3 mt-4">{s.short}</h3>
+                        <div className="flex items-start gap-3.5">
+                          <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-fg/12 bg-gradient-to-br from-sky/15 via-fg/[0.04] to-[rgb(var(--orange))]/15 text-mint">
+                            <ServiceIcon name={s.icon} className="h-5 w-5" />
+                          </span>
+                          <h3 className="h3">{s.short}</h3>
+                        </div>
                         <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-fg/55">{s.summary}</p>
                       </div>
                       <span className="flex items-center gap-2 text-sm font-medium text-fg/80">

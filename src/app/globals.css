@@ -67,7 +67,7 @@ body {
     background: rgb(var(--orange));
     box-shadow: 0 0 8px rgb(var(--orange) / .4);
   }
-  .h1 { @apply font-sans font-medium tracking-[-0.045em] leading-[0.98] text-[clamp(2.7rem,7.4vw,6.6rem)]; }
+  .h1 { @apply font-sans font-medium tracking-[-0.045em] leading-[1.03] text-[clamp(2.7rem,7.4vw,6.6rem)]; }
   .h2 { @apply font-sans font-medium tracking-[-0.04em] leading-[1.02] text-[clamp(2.1rem,4.9vw,4.2rem)]; }
   .h3 { @apply font-sans font-medium tracking-[-0.03em] leading-[1.1] text-[clamp(1.35rem,2.4vw,1.9rem)]; }
   .lead { @apply text-[1.05rem] leading-[1.65] text-fg/65 sm:text-[1.15rem]; }

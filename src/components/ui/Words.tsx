@@ -38,7 +38,7 @@ export function Words({ text, className, delay = 0, immediate = false, as = "h2"
       aria-label={text.replace(/\*/g, "")}
     >
       {tokens.map((t, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-top" aria-hidden>
+        <span key={i} className="inline-block overflow-hidden pb-[0.24em] -mb-[0.24em] align-top" aria-hidden>
           <motion.span variants={word} className={"inline-block " + (t.accent ? "text-grad" : "")}>
             {t.word}
             {i < tokens.length - 1 ? " " : ""}
