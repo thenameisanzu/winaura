@@ -60,12 +60,12 @@ body {
 
   /* ---------- Typography ---------- */
   .label {
-    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-fg/55;
+    @apply inline-flex items-center gap-2.5 font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-fg/85 sm:text-sm;
   }
   .label::before {
-    content: ""; @apply h-1.5 w-1.5 rounded-[2px];
+    content: ""; @apply h-2 w-2 rounded-[3px];
     background: rgb(var(--orange));
-    box-shadow: 0 0 8px rgb(var(--orange) / .35);
+    box-shadow: 0 0 8px rgb(var(--orange) / .4);
   }
   .h1 { @apply font-sans font-medium tracking-[-0.045em] leading-[0.98] text-[clamp(2.7rem,7.4vw,6.6rem)]; }
   .h2 { @apply font-sans font-medium tracking-[-0.04em] leading-[1.02] text-[clamp(2.1rem,4.9vw,4.2rem)]; }

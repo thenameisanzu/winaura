@@ -8,7 +8,6 @@ import { Words } from "@/components/ui/Words";
 import { Glass } from "@/components/ui/Glass";
 import { Section } from "@/components/ui/Section";
 import { InsightCard } from "@/components/ui/InsightCard";
-import { CTABand } from "@/components/ui/CTABand";
 
 export function generateStaticParams() {
   return INSIGHTS.map((i) => ({ slug: i.slug }));
@@ -57,7 +56,6 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           <div className="mt-8 grid gap-4 md:grid-cols-3">{related.map((a) => <InsightCard key={a.slug} insight={a} />)}</div>
         </div>
       </Section>
-      <CTABand />
     </>
   );
 }

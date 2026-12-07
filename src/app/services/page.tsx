@@ -6,7 +6,6 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Glass } from "@/components/ui/Glass";
-import { CTABand } from "@/components/ui/CTABand";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { ServiceVisual } from "@/components/visuals";
 
@@ -52,7 +51,6 @@ export default function ServicesPage() {
           ))}
         </div>
       </Section>
-      <CTABand />
     </>
   );
 }

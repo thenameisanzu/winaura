@@ -16,9 +16,9 @@ export function PageHero({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className="relative pb-14 pt-36 sm:pb-20 sm:pt-44 lg:pt-52">
-      <div className={`container-x grid items-center gap-12 ${aside ? "lg:grid-cols-12" : ""}`}>
-        <div className={aside ? "lg:col-span-7" : "max-w-5xl"}>
+    <section className={`relative pb-14 ${aside ? "pt-24 sm:pt-32" : "pt-36 sm:pt-44"} sm:pb-20 lg:pt-52`}>
+      <div className={`container-x grid items-center gap-8 lg:gap-12 ${aside ? "lg:grid-cols-12" : ""}`}>
+        <div className={aside ? "order-2 lg:order-none lg:col-span-7" : "max-w-5xl"}>
           <Reveal y={10}><p className="label">{eyebrow}</p></Reveal>
           <Words as="h1" immediate delay={0.1} text={title} className={`h1 mt-7 ${aside ? "lg:!text-[clamp(2.4rem,4.2vw,4rem)]" : ""}`} />
           {text && (
@@ -26,7 +26,7 @@ export function PageHero({
           )}
           {children && <Reveal delay={0.5}><div className="mt-10">{children}</div></Reveal>}
         </div>
-        {aside && <Reveal delay={0.3} className="lg:col-span-5">{aside}</Reveal>}
+        {aside && <Reveal delay={0.3} className="order-1 lg:order-none lg:col-span-5">{aside}</Reveal>}
       </div>
     </section>
   );

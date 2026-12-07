@@ -6,7 +6,6 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Words } from "@/components/ui/Words";
 import { Glass } from "@/components/ui/Glass";
-import { CTABand } from "@/components/ui/CTABand";
 import { ProcessScroll } from "@/components/home/ProcessScroll";
 
 export const metadata = pageMeta("/approach");
@@ -41,7 +40,6 @@ export default function ApproachPage() {
           </Glass>
         </div>
       </Section>
-      <CTABand />
     </>
   );
 }

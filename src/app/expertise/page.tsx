@@ -7,7 +7,6 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Words } from "@/components/ui/Words";
 import { Glass } from "@/components/ui/Glass";
-import { CTABand } from "@/components/ui/CTABand";
 import { TechLogo } from "@/components/ui/TechLogo";
 
 export const metadata = pageMeta("/expertise");
@@ -62,7 +61,6 @@ export default function ExpertisePage() {
           <Reveal delay={0.2}><p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-fg/45">{SITE.name} — {SITE.strapline}</p></Reveal>
         </div>
       </Section>
-      <CTABand />
     </>
   );
 }

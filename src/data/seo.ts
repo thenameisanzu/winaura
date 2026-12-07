@@ -62,11 +62,6 @@ export const SEO: Record<string, { title: string; description: string }> = {
     description:
       "Discover how Winaura works with clients through discovery, planning, creation, launch and agreed ongoing improvement.",
   },
-  "/work": {
-    title: "Digital Projects & Demonstrations | Winaura Technologies",
-    description:
-      "Explore selected client work, concept projects and demonstrations across websites, branding, digital marketing and technology.",
-  },
   "/insights": {
     title: "Digital Business & Technology Insights | Winaura Technologies",
     description:

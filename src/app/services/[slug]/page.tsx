@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, BookOpen, Check } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { AI_LEARNING, SERVICES, getService } from "@/data/services";
 import { SITE } from "@/data/site";
@@ -10,8 +11,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Words } from "@/components/ui/Words";
 import { Button } from "@/components/ui/Button";
 import { Glass } from "@/components/ui/Glass";
-import { CTABand } from "@/components/ui/CTABand";
 import { ServiceVisual } from "@/components/visuals";
+import { ServiceIconGradientDefs, ServiceItemIcon } from "@/components/ui/ServiceItemIcon";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -50,14 +51,15 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
 
       {/* What's included */}
       <Section className="!pt-6">
+        <ServiceIconGradientDefs />
         <div className="container-x">
           <Reveal><p className="label">{isAI ? "What we offer" : "What's included"}</p></Reveal>
           <div className={`mt-8 grid gap-4 ${isAI ? "md:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
             {service.items.map((it, n) => (
               <Reveal key={it.title} delay={(n % 3) * 0.07} y={22}>
-                <Glass sheen className="h-full rounded-[1.5rem]">
+                <Glass sheen className="group h-full rounded-[1.5rem]">
                   <div className="flex h-full min-h-[150px] flex-col justify-between gap-6 p-6 sm:p-7">
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-mint/15 text-mint"><Check className="h-4 w-4" strokeWidth={2.4} /></span>
+                    <ServiceItemIcon title={it.title} />
                     <div>
                       <h3 className="text-xl font-medium leading-snug tracking-[-0.025em] sm:text-[1.35rem]">{it.title}</h3>
                       {it.text && <p className="mt-2.5 text-[0.95rem] leading-relaxed text-fg/55">{it.text}</p>}
@@ -80,13 +82,26 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
               <Reveal delay={0.15}><p className="lead mt-6 max-w-xl">{AI_LEARNING.text}</p></Reveal>
             </div>
             <Reveal delay={0.2} className="lg:col-span-6">
-              <Glass strong className="rounded-[2rem] p-8 sm:p-10">
-                <BookOpen className="h-8 w-8 text-mint" strokeWidth={1.4} />
-                <p className="mt-8 text-2xl font-medium leading-tight tracking-[-0.03em] sm:text-3xl">{AI_LEARNING.book.title}</p>
-                <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-fg/50">by {AI_LEARNING.book.author} · {AI_LEARNING.book.publisher}</p>
-                <p className="mt-5 leading-relaxed text-fg/65">{AI_LEARNING.book.text}</p>
-                {/* Button appears once an approved URL is set in data/site.ts */}
-                {SITE.bookUrl && <div className="mt-8"><Button href={SITE.bookUrl} external>Get the book</Button></div>}
+              <Glass strong className="rounded-[2rem] p-6 sm:p-8">
+                <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-7">
+                  <div className="relative mx-auto aspect-[2/3] w-40 shrink-0 overflow-hidden rounded-2xl border border-fg/15 bg-[#090b10] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65)] sm:mx-0 sm:w-44">
+                    <Image
+                      src="/images/ai-book-cover.jpg"
+                      alt={AI_LEARNING.book.title}
+                      fill
+                      unoptimized
+                      sizes="180px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <BookOpen className="h-7 w-7 text-mint" strokeWidth={1.4} />
+                    <p className="mt-4 text-xl font-medium leading-tight tracking-[-0.03em] sm:text-2xl">{AI_LEARNING.book.title}</p>
+                    <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-fg/50">by {AI_LEARNING.book.author} · {AI_LEARNING.book.publisher}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-fg/65 sm:text-[0.95rem]">{AI_LEARNING.book.text}</p>
+                    {SITE.bookUrl && <div className="mt-6"><Button href={SITE.bookUrl} external>Get the book</Button></div>}
+                  </div>
+                </div>
               </Glass>
             </Reveal>
           </div>
@@ -119,8 +134,6 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
           </Glass>
         </Reveal>
       </div>
-
-      <CTABand />
     </>
   );
 }

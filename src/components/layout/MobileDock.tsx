@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Briefcase,
   Cpu,
   FileCheck2,
   HelpCircle,
@@ -28,7 +27,6 @@ const MORE_ICONS: Record<string, React.ComponentType<{ className?: string; strok
   "/packages": Package,
   "/expertise": Cpu,
   "/insights": Newspaper,
-  "/work": Briefcase,
   "/contact": Mail,
   "/privacy": ShieldCheck,
   "/terms": FileCheck2,

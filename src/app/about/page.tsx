@@ -6,7 +6,6 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Words } from "@/components/ui/Words";
 import { Glass } from "@/components/ui/Glass";
-import { CTABand } from "@/components/ui/CTABand";
 import { ProcessScroll } from "@/components/home/ProcessScroll";
 
 export const metadata = pageMeta("/about");
@@ -82,7 +81,7 @@ export default function AboutPage() {
                   <Glass sheen className="h-full rounded-[1.75rem] p-7">
                     <Icon className="h-7 w-7 text-mint" strokeWidth={1.4} />
                     <h3 className="h3 mt-10">{v.title}</h3>
-                    <p className="mt-2 text-fg/55">{v.text}</p>
+                    <p className="mt-2 text-base leading-relaxed text-fg/75">{v.text}</p>
                   </Glass>
                 </Reveal>
               );
@@ -143,8 +142,6 @@ export default function AboutPage() {
           </div>
         </Section>
       </section>
-
-      <CTABand />
     </>
   );
 }

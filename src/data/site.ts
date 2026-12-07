@@ -14,7 +14,7 @@ export const SITE = {
   address: "Christuraj Grande, Kottaramattam, Pala, Kottayam, Kerala, India",
   // Add the approved Amazon / publisher URL for the book here. The button
   // on the AI Solutions page only appears when this is non-empty.
-  bookUrl: "",
+  bookUrl: "https://www.amazon.in/AI-Everyday-Life-Essential-Understanding/dp/9390759315",
 };
 
 export type NavItem = { label: string; href: string };
@@ -46,7 +46,6 @@ export const MORE_NAV: NavItem[] = [
   { label: "Packages", href: "/packages" },
   { label: "Expertise", href: "/expertise" },
   { label: "Insights", href: "/insights" },
-  { label: "Selected Work", href: "/work" },
   { label: "Contact Us", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },

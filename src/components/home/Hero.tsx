@@ -1,12 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { HOME } from "@/data/content";
-import { SERVICES } from "@/data/services";
 import { Words } from "@/components/ui/Words";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Glass } from "@/components/ui/Glass";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
 /**
  * Home hero.
@@ -98,19 +95,6 @@ export function Hero() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-4">
             <Button href="/services">Explore Our Services</Button>
             <Button href="/contact" variant="glass">Discuss Your Project</Button>
-          </div>
-
-          {/* capability chips */}
-          <div className="mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-1.5 sm:mt-9 sm:gap-2">
-            {SERVICES.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/services/${s.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-fg/12 bg-fg/[0.04] px-3 py-1 text-[11px] text-fg/75 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/45 hover:bg-fg/[0.08] hover:text-fg sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[12px]"
-              >
-                <ServiceIcon name={s.icon} className="h-3 w-3 text-mint sm:h-3.5 sm:w-3.5" /> {s.short}
-              </Link>
-            ))}
           </div>
         </Reveal>
       </div>

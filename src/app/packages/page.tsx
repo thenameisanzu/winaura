@@ -6,7 +6,6 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Glass } from "@/components/ui/Glass";
-import { CTABand } from "@/components/ui/CTABand";
 
 export const metadata = pageMeta("/packages");
 
@@ -56,7 +55,6 @@ export default function PackagesPage() {
           </Reveal>
         </div>
       </Section>
-      <CTABand />
     </>
   );
 }

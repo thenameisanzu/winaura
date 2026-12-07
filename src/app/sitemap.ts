@@ -5,7 +5,7 @@ import { INSIGHTS } from "@/data/insights";
 
 // XML sitemap generated from the same data that drives the pages.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["/", "/about", "/services", "/packages", "/expertise", "/approach", "/work", "/insights", "/faq", "/contact", "/privacy", "/terms"];
+  const staticPaths = ["/", "/about", "/services", "/packages", "/expertise", "/approach", "/insights", "/faq", "/contact", "/privacy", "/terms"];
   const paths = [
     ...staticPaths,
     ...SERVICES.map((s) => `/services/${s.slug}`),

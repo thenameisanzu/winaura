@@ -4,7 +4,6 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { InsightCard } from "@/components/ui/InsightCard";
-import { CTABand } from "@/components/ui/CTABand";
 
 export const metadata = pageMeta("/insights");
 
@@ -21,7 +20,6 @@ export default function InsightsPage() {
           {INSIGHTS.map((a, i) => <Reveal key={a.slug} delay={(i % 3) * 0.08}><InsightCard insight={a} /></Reveal>)}
         </div>
       </Section>
-      <CTABand />
     </>
   );
 }
