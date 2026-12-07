@@ -25,7 +25,7 @@ export function Logo({ className, showText = true }: { className?: string; showT
     <Link
       href="/"
       aria-label="Winaura Technologies – home"
-      className={`group inline-flex shrink-0 items-center px-2 py-0.5 transition-transform duration-500 hover:scale-[1.03] ${className ?? ""}`}
+      className={`group inline-flex shrink-0 items-center px-1 py-0.5 transition-transform duration-500 hover:scale-[1.03] sm:px-2 ${className ?? ""}`}
     >
       <Image
         src="/logo-full-dark.png"
@@ -34,7 +34,7 @@ export function Logo({ className, showText = true }: { className?: string; showT
         height={338}
         priority
         unoptimized
-        className="h-9 w-auto object-contain sm:h-10 [.light_&]:hidden"
+        className="h-7 w-auto object-contain sm:h-10 [.light_&]:hidden"
       />
       <Image
         src="/logo-full.png"
@@ -43,7 +43,7 @@ export function Logo({ className, showText = true }: { className?: string; showT
         height={338}
         priority
         unoptimized
-        className="hidden h-9 w-auto object-contain sm:h-10 [.light_&]:block"
+        className="hidden h-7 w-auto object-contain sm:h-10 [.light_&]:block"
       />
     </Link>
   );

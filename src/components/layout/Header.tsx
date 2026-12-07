@@ -25,7 +25,7 @@ export function Header() {
       <motion.div
         layout
         className={cn(
-          "glass pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full py-2 pl-2.5 pr-2.5 transition-[max-width,background] duration-700 ease-[cubic-bezier(.22,1,.36,1)]",
+          "glass pointer-events-auto flex w-full items-center justify-between gap-1.5 rounded-full py-1.5 pl-2 pr-1.5 transition-[max-width,background] duration-700 ease-[cubic-bezier(.22,1,.36,1)] sm:gap-3 sm:py-2 sm:pl-2.5 sm:pr-2.5",
           compact ? "max-w-[1040px]" : "max-w-[1220px]"
         )}
       >
@@ -62,11 +62,11 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <Link
             href="/contact"
-            className="group inline-flex h-10 items-center gap-2 rounded-full bg-white pl-5 pr-4 text-sm font-medium text-bg shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgb(var(--mint)/.28)]"
+            className="group inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-white pl-3.5 pr-3 text-xs font-medium text-bg shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgb(var(--mint)/.28)] sm:h-10 sm:gap-2 sm:pl-5 sm:pr-4 sm:text-sm"
           >
             <span>Contact Us</span>
             <span className="h-1.5 w-1.5 rounded-full bg-[rgb(var(--orange))]" />
