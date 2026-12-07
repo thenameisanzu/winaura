@@ -6,22 +6,36 @@ import Link from "next/link";
  */
 export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-[#ffffff] p-1 ring-1 ring-white/15 ${className}`}>
-      <Image src="/logo-mark.png" alt="" width={64} height={64} className="h-full w-full object-contain" aria-hidden />
+    <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[11px] bg-[#ffffff] p-1 shadow-sm ring-1 ring-white/20 [.light_&]:bg-transparent [.light_&]:shadow-none [.light_&]:ring-0 ${className}`}>
+      <Image src="/logo-mark.png" alt="" width={256} height={256} unoptimized className="h-full w-full object-contain" aria-hidden />
     </span>
   );
 }
 
 export function Logo({ className, showText = true }: { className?: string; showText?: boolean }) {
+  if (!showText) {
+    return (
+      <Link href="/" aria-label="Winaura Technologies – home" className={`group inline-flex items-center ${className ?? ""}`}>
+        <LogoMark className="h-10 w-10 rounded-[12px] transition-transform duration-500 group-hover:scale-105" />
+      </Link>
+    );
+  }
+
   return (
-    <Link href="/" aria-label="Winaura Technologies – home" className={`group flex items-center gap-2.5 ${className ?? ""}`}>
-      <LogoMark className="h-10 w-10 rounded-[14px] p-1.5 transition-transform duration-700 group-hover:scale-105" />
-      {showText && (
-        <span className="leading-none">
-          <span className="block text-[1.12rem] font-semibold tracking-[-0.03em]">WinAura</span>
-          <span className="mt-[3px] block font-mono text-[8.5px] uppercase tracking-[0.28em] text-fg/55">technologies</span>
-        </span>
-      )}
+    <Link
+      href="/"
+      aria-label="Winaura Technologies – home"
+      className={`group inline-flex shrink-0 items-center rounded-full bg-[#ffffff]/95 px-4 py-1.5 shadow-sm ring-1 ring-white/20 transition-transform duration-500 hover:scale-[1.03] [.light_&]:bg-transparent [.light_&]:px-1 [.light_&]:shadow-none [.light_&]:ring-0 ${className ?? ""}`}
+    >
+      <Image
+        src="/logo-full.png"
+        alt="WinAura Technologies"
+        width={1878}
+        height={358}
+        priority
+        unoptimized
+        className="h-9 w-auto object-contain sm:h-11"
+      />
     </Link>
   );
 }

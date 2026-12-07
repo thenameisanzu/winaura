@@ -19,35 +19,35 @@ export const SITE = {
 
 export type NavItem = { label: string; href: string };
 
-// Primary navigation (desktop header + footer quick links)
+// Primary navigation (footer quick links)
 export const NAV: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Packages", href: "/packages" },
   { label: "Expertise & Technology", href: "/expertise" },
-  { label: "Our Approach", href: "/approach" },
-  { label: "Selected Work", href: "/work" },
   { label: "Insights", href: "/insights" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
-// Compact header links (desktop) – shorter labels so the bar stays clean
+// Consistent primary links (desktop header) – Approach merged into About; FAQ added
 export const HEADER_NAV: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Packages", href: "/packages" },
   { label: "Expertise", href: "/expertise" },
-  { label: "Approach", href: "/approach" },
   { label: "Insights", href: "/insights" },
+  { label: "FAQ", href: "/faq" },
 ];
 
-// Extra links shown in the mobile "More" sheet
+// Links shown in the mobile "More" sheet (pages not in the 4 primary bottom tabs)
 export const MORE_NAV: NavItem[] = [
-  { label: "About Us", href: "/about" },
   { label: "Packages", href: "/packages" },
-  { label: "Expertise & Technology", href: "/expertise" },
+  { label: "Expertise", href: "/expertise" },
+  { label: "Insights", href: "/insights" },
   { label: "Selected Work", href: "/work" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Contact Us", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
 ];

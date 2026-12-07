@@ -37,7 +37,13 @@ const STAGE_META = [
  *  Desktop: pinned section – scrolling (or clicking a step) advances the active stage card.
  *  Mobile : five clean stacked glass cards with animated stage badges.
  */
-export function ProcessScroll({ heading = "A clear, *collaborative* process." }: { heading?: string }) {
+export function ProcessScroll({
+  heading = "A clear, *collaborative* process.",
+  showLabel = true,
+}: {
+  heading?: string;
+  showLabel?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -52,8 +58,8 @@ export function ProcessScroll({ heading = "A clear, *collaborative* process." }:
         <div className="sticky top-0 flex h-svh items-center">
           <div className="container-x grid grid-cols-12 items-center gap-14">
             <div className="col-span-5">
-              <p className="label">Our approach</p>
-              <Words text={heading} className="h2 mt-6" />
+              {showLabel && <p className="label">Our approach</p>}
+              <Words text={heading} className={showLabel ? "h2 mt-6" : "h2"} />
               <ol className="mt-10 space-y-1.5">
                 {PROCESS.map((p, i) => (
                   <li key={p.title}>
@@ -89,8 +95,8 @@ export function ProcessScroll({ heading = "A clear, *collaborative* process." }:
 
       {/* ---------- mobile / tablet: stacked ---------- */}
       <div className="container-x lg:hidden">
-        <Reveal><p className="label">Our approach</p></Reveal>
-        <Words text={heading} className="h2 mt-6" />
+        {showLabel && <Reveal><p className="label">Our approach</p></Reveal>}
+        <Words text={heading} className={showLabel ? "h2 mt-6" : "h2"} />
         <ol className="mt-10 space-y-3">
           {PROCESS.map((p, i) => {
             const Icon = STAGE_META[i].icon;

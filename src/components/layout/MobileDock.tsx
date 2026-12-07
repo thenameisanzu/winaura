@@ -4,17 +4,41 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Home, Layers, LayoutGrid, Mail, Newspaper, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Cpu,
+  FileCheck2,
+  HelpCircle,
+  Home,
+  Info,
+  Layers,
+  LayoutGrid,
+  Mail,
+  Newspaper,
+  Package,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { MORE_NAV, SITE } from "@/data/site";
 import { CallIcon, MailIcon, WhatsAppIcon } from "@/components/ui/ContactIcons";
 import { cn, EASE } from "@/lib/utils";
 
+const MORE_ICONS: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
+  "/packages": Package,
+  "/expertise": Cpu,
+  "/insights": Newspaper,
+  "/work": Briefcase,
+  "/contact": Mail,
+  "/privacy": ShieldCheck,
+  "/terms": FileCheck2,
+};
 // Bottom tabs on phones & tablets (hidden ≥ lg)
 const TABS = [
   { label: "Home", href: "/", icon: Home },
   { label: "Services", href: "/services", icon: Layers },
-  { label: "Insights", href: "/insights", icon: Newspaper },
-  { label: "Contact", href: "/contact", icon: Mail },
+  { label: "About", href: "/about", icon: Info },
+  { label: "FAQ", href: "/faq", icon: HelpCircle },
 ];
 
 /** Trigger subtle haptic vibration on supported mobile devices. */
@@ -118,7 +142,7 @@ export function MobileDock() {
           <>
             <motion.button
               aria-label="Close menu"
-              className="fixed inset-0 z-[80] bg-black/55 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[80] bg-black/55 backdrop-blur-sm [.light_&]:bg-[#0b2036]/20 lg:hidden"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => { haptic(8); setMoreOpen(false); }}
             />
@@ -137,20 +161,38 @@ export function MobileDock() {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <ul className="sm:grid sm:grid-cols-2 sm:gap-x-8">
-                {MORE_NAV.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => haptic(8)}
-                      className={cn("flex items-center justify-between border-b border-white/10 py-4 text-xl font-medium tracking-tight", isActive(item.href) && "text-mint")}
-                    >
-                      {item.label} <ArrowUpRight className="h-4 w-4 opacity-40" />
-                    </Link>
-                  </li>
-                ))}
+              <ul className="space-y-1.5 sm:grid sm:grid-cols-2 sm:gap-2 sm:space-y-0">
+                {MORE_NAV.map((item) => {
+                  const Icon = MORE_ICONS[item.href] ?? ArrowUpRight;
+                  const active = isActive(item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => haptic(8)}
+                        className={cn(
+                          "group flex items-center justify-between rounded-2xl border border-transparent px-3 py-3 transition-all duration-300 hover:border-fg/10 hover:bg-fg/[0.04]",
+                          active && "border-mint/30 bg-mint/10 text-mint"
+                        )}
+                      >
+                        <span className="flex items-center gap-3.5">
+                          <span
+                            className={cn(
+                              "grid h-9 w-9 shrink-0 place-items-center rounded-full border border-fg/10 bg-fg/[0.05] text-mint transition-transform duration-300 group-hover:scale-105",
+                              active && "border-mint/40 bg-mint/15"
+                            )}
+                          >
+                            <Icon className="h-4 w-4" strokeWidth={1.75} />
+                          </span>
+                          <span className="text-[1.02rem] font-medium tracking-tight">{item.label}</span>
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 opacity-40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-80" />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
-              <div className="mt-6 grid grid-cols-3 gap-3">
+              <div className="mt-5 flex items-center justify-around border-t border-fg/10 pt-5">
                 {[
                   { href: `https://wa.me/${SITE.phoneRaw}`, label: "WhatsApp", Icon: WhatsAppIcon, ext: true },
                   { href: `tel:${SITE.phone.replace(/\s/g, "")}`, label: "Call", Icon: CallIcon },
@@ -161,9 +203,10 @@ export function MobileDock() {
                     href={a.href}
                     onClick={() => haptic(10)}
                     {...(a.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] py-4 text-xs font-medium text-fg/85 transition-transform active:scale-95"
+                    className="group flex flex-col items-center gap-2 text-xs font-medium text-fg/80 transition-transform active:scale-95"
                   >
-                    <a.Icon className="h-8 w-8 drop-shadow-sm" /> {a.label}
+                    <a.Icon className="h-11 w-11 transition-transform duration-300 group-hover:scale-110" />
+                    <span>{a.label}</span>
                   </a>
                 ))}
               </div>
