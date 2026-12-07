@@ -27,7 +27,7 @@ export default function ServicesPage() {
               <Glass sheen className="overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
                 <Link href={`/services/${s.slug}`} className={`group grid lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
                   {/* copy */}
-                  <div className="flex flex-col justify-between gap-10 p-7 sm:p-10 lg:p-12">
+                  <div className="order-2 flex flex-col justify-between gap-10 p-7 sm:p-10 lg:order-none lg:p-12">
                     <div>
                       <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg/45"><ServiceIcon name={s.icon} className="h-4 w-4 text-mint" /> {s.short}</span>
                       <h2 className="h2 mt-5 !text-[clamp(1.8rem,3.4vw,2.9rem)]">{s.title}</h2>
@@ -43,7 +43,7 @@ export default function ServicesPage() {
                     </span>
                   </div>
                   {/* illustration */}
-                  <div className="relative min-h-[280px] border-t border-white/10 bg-[radial-gradient(ellipse_at_50%_0%,rgb(255_255_255/.06),transparent_70%)] sm:min-h-[340px] lg:border-l lg:border-t-0">
+                  <div className="order-1 relative min-h-[260px] border-b border-white/10 bg-[radial-gradient(ellipse_at_50%_0%,rgb(255_255_255/.06),transparent_70%)] sm:min-h-[340px] lg:order-none lg:border-b-0 lg:border-l">
                     <ServiceVisual slug={s.slug} stacked />
                   </div>
                 </Link>

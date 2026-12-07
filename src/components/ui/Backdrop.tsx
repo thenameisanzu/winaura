@@ -31,34 +31,43 @@ export function Backdrop() {
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
       {/* Ambient radial color blooms */}
       <div
-        className="absolute -left-[20%] -top-[25%] h-[85vmax] w-[85vmax] animate-drift"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--cyan) / .14), transparent)" }}
+        className="absolute -left-[18%] -top-[20%] h-[85vmax] w-[85vmax] animate-drift"
+        style={{ background: "radial-gradient(closest-side, rgb(var(--cyan) / .18), transparent)" }}
       />
       <div
-        className="absolute -right-[25%] top-[18%] h-[90vmax] w-[90vmax] animate-drift-slow"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--violet) / .22), transparent)" }}
+        className="absolute -right-[20%] top-[18%] h-[90vmax] w-[90vmax] animate-drift-slow"
+        style={{ background: "radial-gradient(closest-side, rgb(var(--violet) / .24), transparent)" }}
       />
       <div
-        className="absolute -bottom-[35%] left-[10%] h-[80vmax] w-[80vmax] animate-drift [animation-delay:-12s]"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--orange) / .07), transparent)" }}
+        className="absolute -bottom-[30%] left-[10%] h-[80vmax] w-[80vmax] animate-drift [animation-delay:-12s]"
+        style={{ background: "radial-gradient(closest-side, rgb(var(--orange) / .10), transparent)" }}
       />
 
       {/* Full-viewport architectural grid lines */}
       <div
-        className="absolute inset-0 opacity-80"
+        className="absolute inset-0 opacity-90"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgb(var(--fg) / 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--fg) / 0.04) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
+            "linear-gradient(to right, rgb(var(--fg) / 0.065) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--fg) / 0.065) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
         }}
       />
 
-      {/* Subtle micro-dot texture */}
+      {/* Micro-dot texture */}
       <div
-        className="absolute inset-0 opacity-65"
+        className="absolute inset-0 opacity-85"
         style={{
-          backgroundImage: "radial-gradient(rgb(var(--fg) / 0.09) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+          backgroundImage: "radial-gradient(rgb(var(--fg) / 0.13) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
+
+      {/* Subtle diagonal mesh texture */}
+      <div
+        className="absolute inset-0 opacity-35"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(135deg, rgb(var(--fg) / 0.03) 0px, rgb(var(--fg) / 0.03) 1px, transparent 1px, transparent 22px)",
         }}
       />
 
