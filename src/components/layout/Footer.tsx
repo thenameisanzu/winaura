@@ -26,10 +26,20 @@ export function Footer() {
           </Col>
 
           <Col title="Contact" className="lg:col-span-3">
-            <a href={`mailto:${SITE.email}`} className="group inline-flex items-center gap-1 text-fg/70 transition-colors hover:text-mint">
-              {SITE.email} <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+            <a href={`mailto:${SITE.email}`} className="group inline-flex w-fit items-center gap-1.5 text-fg/70 transition-colors duration-300 hover:text-fg">
+              <span className="relative">
+                {SITE.email}
+                <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[rgb(var(--orange))] transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" />
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 text-[rgb(var(--orange))] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
             </a>
-            <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="text-fg/70 transition-colors hover:text-mint">{SITE.phone}</a>
+            <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="group inline-flex w-fit items-center gap-1.5 text-fg/70 transition-colors duration-300 hover:text-fg">
+              <span className="relative">
+                {SITE.phone}
+                <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[rgb(var(--orange))] transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" />
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 text-[rgb(var(--orange))] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+            </a>
             <p className="max-w-[16rem] text-sm leading-relaxed text-fg/45">{SITE.address}</p>
           </Col>
         </div>
@@ -38,7 +48,12 @@ export function Footer() {
           <p>© 2026 {SITE.legalName}. All rights reserved.</p>
           <ul className="flex gap-6">
             {LEGAL_NAV.map((l) => (
-              <li key={l.href}><Link href={l.href} className="transition-colors hover:text-fg">{l.label}</Link></li>
+              <li key={l.href}>
+                <Link href={l.href} className="group relative inline-block transition-colors duration-300 hover:text-fg">
+                  {l.label}
+                  <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-fg/50 transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" />
+                </Link>
+              </li>
             ))}
           </ul>
         </div>
@@ -55,6 +70,15 @@ function Col({ title, children, className }: { title: string; children: React.Re
     </div>
   );
 }
+
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link href={href} className="inline-block text-fg/70 transition-all duration-300 hover:translate-x-1 hover:text-mint">{children}</Link>;
+  return (
+    <Link href={href} className="group flex w-fit items-start gap-2 text-fg/65 transition-colors duration-300 hover:text-fg">
+      <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 -ml-5 opacity-0 text-[rgb(var(--orange))] transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:ml-0 group-hover:opacity-100" />
+      <span className="relative">
+        {children}
+        <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-mint to-[rgb(var(--orange))] transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" />
+      </span>
+    </Link>
+  );
 }

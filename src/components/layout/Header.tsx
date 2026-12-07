@@ -18,6 +18,7 @@ export function Header() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
   useMotionValueEvent(scrollY, "change", (y) => setCompact(y > 40));
 
   return (
@@ -31,15 +32,28 @@ export function Header() {
       >
         <Logo />
 
-        <nav aria-label="Primary" className="hidden items-center lg:flex">
+        <nav aria-label="Primary" onMouseLeave={() => setHovered(null)} className="hidden items-center lg:flex">
           {HEADER_NAV.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
+            const isHovered = hovered === item.href;
             return (
-              <Link key={item.href} href={item.href} className="relative rounded-full px-4 py-2.5 text-[0.9rem] text-fg/70 transition-all duration-300 hover:bg-white/[0.06] hover:text-fg">
+              <Link
+                key={item.href}
+                href={item.href}
+                onMouseEnter={() => setHovered(item.href)}
+                className="relative rounded-full px-4 py-2.5 text-[0.9rem] text-fg/70 transition-colors duration-300 hover:text-fg"
+              >
+                {isHovered && (
+                  <motion.span
+                    layoutId="nav-hover"
+                    className="absolute inset-0 rounded-full bg-white/[0.07]"
+                    transition={{ type: "spring", stiffness: 440, damping: 34 }}
+                  />
+                )}
                 {active && (
                   <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-white/10 shadow-[inset_0_1px_0_rgb(255_255_255/.2)]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
                 )}
-                <span className={cn("relative", active && "text-fg")}>{item.label}</span>
+                <span className={cn("relative z-10", active && "text-fg")}>{item.label}</span>
               </Link>
             );
           })}

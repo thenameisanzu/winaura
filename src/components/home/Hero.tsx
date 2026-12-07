@@ -6,14 +6,19 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Glass } from "@/components/ui/Glass";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { HeroLightVisual } from "@/components/home/HeroLightVisual";
 
 /**
  * Home hero.
- * Fits cleanly within 100svh on mobile (clearing header + bottom dock) and desktop.
+ * Preserves the exact copy and 100svh viewport fit across mobile, iPad, and desktop,
+ * layered over a seamless, brand-matched visual backdrop.
  */
 export function Hero() {
   return (
     <section className="relative overflow-x-clip">
+      {/* Unified animated vector backdrop for both dark and light modes */}
+      <HeroLightVisual />
+
       <div className="container-x relative z-10 flex min-h-svh-safe flex-col items-center justify-center pb-[calc(6.25rem+var(--safe-bottom))] pt-24 text-center sm:pb-28 sm:pt-28 lg:pb-16 lg:pt-28">
         <Reveal y={10}>
           <Glass className="inline-flex items-center gap-2.5 rounded-full py-1.5 pl-3 pr-3.5 text-[11px] text-fg/80 sm:gap-3 sm:py-2 sm:pl-3.5 sm:pr-4 sm:text-[12px]">

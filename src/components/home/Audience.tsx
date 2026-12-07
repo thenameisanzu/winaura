@@ -24,8 +24,10 @@ export function Audience() {
                 const Icon = ICONS[i];
                 return (
                   <Reveal key={a} delay={i * 0.05} y={16}>
-                    <div className="inner group flex h-full min-h-[128px] flex-col justify-between p-4 transition-all duration-500 hover:-translate-y-1 hover:border-mint/40 hover:bg-white/[0.08]">
-                      <Icon className="h-6 w-6 text-mint" strokeWidth={1.5} />
+                    <div className="inner group relative flex h-full min-h-[128px] flex-col justify-between overflow-hidden p-4 transition-all duration-500 hover:-translate-y-1 hover:border-mint/40 hover:bg-white/[0.08]">
+                      <span className="grid h-10 w-10 place-items-center rounded-xl border border-fg/10 bg-fg/[0.04] text-mint transition-all duration-300 group-hover:scale-110 group-hover:border-mint/40 group-hover:bg-mint/10">
+                        <Icon className="h-5 w-5" strokeWidth={1.6} />
+                      </span>
                       <span className="text-[0.95rem] font-medium leading-snug tracking-tight">{a}</span>
                     </div>
                   </Reveal>

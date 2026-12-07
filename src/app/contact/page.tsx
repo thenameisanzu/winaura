@@ -37,8 +37,8 @@ export default function ContactPage() {
                   {details.map((d) => {
                     const body = (
                       <>
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-105">
-                          <d.icon className="h-9 w-9 drop-shadow-sm" />
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                          <d.icon className="h-10 w-10" />
                         </span>
                         <span className="min-w-0">
                           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-fg/40">{d.label}</span>

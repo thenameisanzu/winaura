@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Words } from "@/components/ui/Words";
 import { Glass } from "@/components/ui/Glass";
 import { CTABand } from "@/components/ui/CTABand";
+import { TechLogo } from "@/components/ui/TechLogo";
 
 export const metadata = pageMeta("/expertise");
 
@@ -35,7 +36,16 @@ export default function ExpertisePage() {
                   </div>
                   <ul className="mt-8 flex flex-wrap gap-2.5">
                     {g.items.map((it) => (
-                      <li key={it} className="rounded-full border border-white/12 bg-white/[0.05] px-4 py-2.5 text-[0.95rem] transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/50 hover:bg-mint/10">{it}</li>
+                      <li
+                        key={it}
+                        className="group inline-flex items-center gap-2.5 rounded-full border border-fg/12 bg-fg/[0.04] py-2 pl-2.5 pr-4 text-[0.95rem] font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/50 hover:bg-mint/10 hover:shadow-[0_8px_24px_-8px_rgb(var(--cyan)/0.35)]"
+                      >
+                        <TechLogo
+                          name={it}
+                          className="h-6 w-6 shrink-0 drop-shadow-sm transition-transform duration-300 group-hover:scale-110"
+                        />
+                        <span>{it}</span>
+                      </li>
                     ))}
                   </ul>
                 </Glass>
