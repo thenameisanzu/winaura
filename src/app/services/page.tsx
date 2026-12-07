@@ -26,7 +26,7 @@ export default function ServicesPage() {
             <Reveal key={s.slug} y={30}>
               <Glass sheen className="overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
                 <Link href={`/services/${s.slug}`} className={`group grid lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-                  {/* copy */}
+                  {/* copy (below image on mobile, alternating on desktop) */}
                   <div className="order-2 flex flex-col justify-between gap-10 p-7 sm:p-10 lg:order-none lg:p-12">
                     <div>
                       <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg/45"><ServiceIcon name={s.icon} className="h-4 w-4 text-mint" /> {s.short}</span>
@@ -42,8 +42,8 @@ export default function ServicesPage() {
                       <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 transition-all duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-bg"><ArrowUpRight className="h-4 w-4" /></span>
                     </span>
                   </div>
-                  {/* illustration */}
-                  <div className="order-1 relative min-h-[260px] border-b border-white/10 bg-[radial-gradient(ellipse_at_50%_0%,rgb(255_255_255/.06),transparent_70%)] sm:min-h-[340px] lg:order-none lg:border-b-0 lg:border-l">
+                  {/* illustration (first on mobile) */}
+                  <div className="order-1 relative min-h-[260px] border-b border-fg/10 bg-[radial-gradient(ellipse_at_50%_0%,rgb(255_255_255/.06),transparent_70%)] sm:min-h-[320px] lg:order-none lg:min-h-[340px] lg:border-b-0 lg:border-l">
                     <ServiceVisual slug={s.slug} stacked />
                   </div>
                 </Link>
