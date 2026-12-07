@@ -32,13 +32,13 @@ export function Hero() {
           className="hidden object-cover object-center opacity-85 mix-blend-screen [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] md:block [.light_&]:!hidden"
         />
         <Image
-          src="/images/hero-bg-light.png"
+          src="/images/winauraimg-light/hero-bg.jpg"
           alt=""
           fill
           priority
           unoptimized
           sizes="100vw"
-          className="hidden object-cover object-center opacity-65 [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] md:[.light_&]:block"
+          className="hidden object-cover object-center opacity-90 mix-blend-multiply [mask-image:radial-gradient(ellipse_95%_88%_at_50%_48%,#000_55%,transparent_100%)] md:[.light_&]:block"
         />
 
         {/* Mobile (< md): fit full 16:9 composition cleanly above/behind copy without cropping left/right */}
@@ -53,13 +53,13 @@ export function Hero() {
             className="object-contain object-center opacity-95 mix-blend-screen [mask-image:radial-gradient(ellipse_92%_86%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:hidden"
           />
           <Image
-            src="/images/hero-bg-light.png"
+            src="/images/winauraimg-light/hero-bg.jpg"
             alt=""
             fill
             priority
             unoptimized
             sizes="100vw"
-            className="hidden object-contain object-center opacity-80 [mask-image:radial-gradient(ellipse_92%_86%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:block"
+            className="hidden object-contain object-center opacity-95 mix-blend-multiply [mask-image:radial-gradient(ellipse_92%_86%_at_50%_48%,#000_55%,transparent_100%)] [.light_&]:block"
           />
         </div>
 
