@@ -30,8 +30,8 @@ export function Logo({ className, showText = true }: { className?: string; showT
       <Image
         src="/logo-full-dark.png"
         alt="WinAura Technologies"
-        width={1744}
-        height={338}
+        width={1370}
+        height={326}
         priority
         unoptimized
         className="h-6 w-auto object-contain sm:h-10 [.light_&]:hidden"
@@ -39,8 +39,8 @@ export function Logo({ className, showText = true }: { className?: string; showT
       <Image
         src="/logo-full.png"
         alt="WinAura Technologies"
-        width={1744}
-        height={338}
+        width={1720}
+        height={374}
         priority
         unoptimized
         className="hidden h-6 w-auto object-contain sm:h-10 [.light_&]:block"
