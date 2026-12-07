@@ -10,10 +10,8 @@ import { Logo } from "./Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 /**
- * Floating navigation.
- *  - Left  : Standalone prominent WinAura Logo (outside the menu pill)
- *  - Center: Liquid-glass pill containing ONLY the navigation menu items (≥ lg)
- *  - Right : ThemeToggle + Contact Us CTA (outside the menu pill)
+ * Floating glass navigation.
+ * Unified liquid-glass pill containing the WinAura Logo, primary links, theme toggle, and Contact Us CTA.
  */
 export function Header() {
   const pathname = usePathname();
@@ -27,21 +25,13 @@ export function Header() {
       <motion.div
         layout
         className={cn(
-          "flex w-full items-center justify-between gap-4 transition-[max-width] duration-700 ease-[cubic-bezier(.22,1,.36,1)]",
-          compact ? "max-w-[1060px]" : "max-w-[1240px]"
+          "glass pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full py-2 pl-2.5 pr-2.5 transition-[max-width,background] duration-700 ease-[cubic-bezier(.22,1,.36,1)]",
+          compact ? "max-w-[1040px]" : "max-w-[1220px]"
         )}
       >
-        {/* Standalone Logo outside the pill */}
-        <div className="pointer-events-auto shrink-0">
-          <Logo />
-        </div>
+        <Logo />
 
-        {/* Center: Glass pill with ONLY the menu links */}
-        <nav
-          aria-label="Primary"
-          onMouseLeave={() => setHovered(null)}
-          className="glass pointer-events-auto hidden items-center rounded-full px-2 py-1.5 lg:flex"
-        >
+        <nav aria-label="Primary" onMouseLeave={() => setHovered(null)} className="hidden items-center lg:flex">
           {HEADER_NAV.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             const isHovered = hovered === item.href;
@@ -72,8 +62,7 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right: Theme toggle & Contact Us outside the menu pill */}
-        <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <Link
             href="/contact"
