@@ -28,9 +28,9 @@ export function FaqDirectory() {
       {/* Left: Topic filter & contact card */}
       <aside className="lg:col-span-4">
         <div className="space-y-6 lg:sticky lg:top-28">
-          <Glass className="rounded-[1.75rem] p-5 sm:p-6">
-            <p className="label mb-4">Topics</p>
-            <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-1.5">
+          <Glass className="rounded-[1.5rem] p-4 sm:p-5 lg:rounded-[1.75rem] lg:p-6">
+            <p className="label mb-3 lg:mb-4">Topics</p>
+            <div className="flex gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-1.5 lg:overflow-visible">
               {CATEGORIES.map((cat) => {
                 const isActive = cat.id === activeCat;
                 return (
@@ -38,16 +38,16 @@ export function FaqDirectory() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCat(cat.id)}
-                    className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-all duration-300 ${
+                    className={`flex shrink-0 items-center justify-between gap-2.5 rounded-full px-3.5 py-2 text-left text-[13px] font-medium transition-all duration-300 lg:w-full lg:gap-3 lg:rounded-xl lg:px-3.5 lg:py-2.5 lg:text-sm ${
                       isActive
                         ? "bg-fg text-bg shadow-sm"
-                        : "text-fg/70 hover:bg-fg/[0.06] hover:text-fg"
+                        : "bg-fg/[0.06] text-fg/75 hover:bg-fg/[0.1] hover:text-fg lg:bg-transparent lg:text-fg/70 lg:hover:bg-fg/[0.06]"
                     }`}
                   >
-                    <span>{cat.label}</span>
+                    <span className="whitespace-nowrap">{cat.label}</span>
                     <span
-                      className={`font-mono text-xs ${
-                        isActive ? "text-bg/75" : "text-fg/40"
+                      className={`font-mono text-[11px] lg:text-xs ${
+                        isActive ? "text-bg/75" : "text-fg/45"
                       }`}
                     >
                       {cat.indices.length}
