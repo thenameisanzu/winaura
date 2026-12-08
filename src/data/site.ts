@@ -47,11 +47,11 @@ export const MORE_NAV: NavItem[] = [
   { label: "Expertise", href: "/expertise" },
   { label: "Insights", href: "/insights" },
   { label: "Contact Us", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
+  { label: "Privacy Policy", href: "/legal#privacy" },
+  { label: "Terms of Service", href: "/legal#terms" },
 ];
 
 export const LEGAL_NAV: NavItem[] = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
+  { label: "Privacy Policy", href: "/legal#privacy" },
+  { label: "Terms of Service", href: "/legal#terms" },
 ];

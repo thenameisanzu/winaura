@@ -77,6 +77,11 @@ export const SEO: Record<string, { title: string; description: string }> = {
     description:
       "Contact Winaura Technologies in India to discuss website development, marketing, branding, publishing or AI solutions.",
   },
+  "/legal": {
+    title: "Privacy Policy & Terms of Service | Winaura Technologies",
+    description:
+      "How Winaura Technologies LLP collects, uses and protects personal information, and the terms that apply to use of this website.",
+  },
   "/privacy": {
     title: "Privacy Policy | Winaura Technologies",
     description: "How Winaura Technologies LLP collects, uses and protects personal information.",

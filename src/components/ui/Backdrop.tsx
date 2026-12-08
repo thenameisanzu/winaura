@@ -66,35 +66,37 @@ export function Backdrop() {
         }}
       />
 
-      {/* Gently drifting luminous brand particles */}
-      {PARTICLES.map((p, idx) => (
-        <motion.span
-          key={idx}
-          className="absolute rounded-full"
-          style={{
-            left: p.x,
-            top: p.y,
-            width: p.s,
-            height: p.s,
-            backgroundColor: `rgb(${p.c})`,
-            boxShadow: `0 0 ${p.s * 3}px rgb(${p.c} / 0.45)`,
-          }}
-          animate={{
-            y: [0, -24, 0],
-            x: [0, idx % 2 === 0 ? 10 : -10, 0],
-            opacity: [0.2, 0.55, 0.2],
-          }}
-          transition={{
-            duration: p.d,
-            delay: p.delay,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
+      {/* Gently drifting luminous brand particles (desktop only for 60fps mobile perf) */}
+      <div className="hidden md:block">
+        {PARTICLES.map((p, idx) => (
+          <motion.span
+            key={idx}
+            className="absolute rounded-full"
+            style={{
+              left: p.x,
+              top: p.y,
+              width: p.s,
+              height: p.s,
+              backgroundColor: `rgb(${p.c})`,
+              boxShadow: `0 0 ${p.s * 3}px rgb(${p.c} / 0.45)`,
+            }}
+            animate={{
+              y: [0, -24, 0],
+              x: [0, idx % 2 === 0 ? 10 : -10, 0],
+              opacity: [0.2, 0.55, 0.2],
+            }}
+            transition={{
+              duration: p.d,
+              delay: p.delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </div>
 
-      {/* Subtle surface grain */}
-      <div className="grain absolute inset-0" />
+      {/* Subtle surface grain (desktop only) */}
+      <div className="grain absolute inset-0 hidden md:block" />
     </div>
   );
 }

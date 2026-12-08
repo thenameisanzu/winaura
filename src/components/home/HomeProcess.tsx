@@ -56,8 +56,8 @@ export function HomeProcess() {
               const Icon = s.icon;
               return (
                 <Reveal key={s.title} delay={i * 0.06} y={16}>
-                  <div className="group flex items-center gap-3.5 rounded-full border border-fg/12 bg-fg/[0.04] px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky/45 hover:bg-fg/[0.08] hover:shadow-[0_10px_28px_-10px_rgb(var(--cyan)/0.28)]">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-fg/12 bg-gradient-to-br from-sky/20 via-fg/[0.04] to-[rgb(var(--orange))]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-transform duration-300 group-hover:scale-110">
+                  <div className="group flex items-center gap-3.5 rounded-full bg-fg/[0.05] px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-fg/[0.09] hover:shadow-[0_10px_28px_-10px_rgb(var(--cyan)/0.28)]">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky/20 via-fg/[0.04] to-[rgb(var(--orange))]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-5 w-5" stroke="url(#winaura-icon-grad)" strokeWidth={1.9} />
                     </span>
                     <div>

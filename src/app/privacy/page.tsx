@@ -1,9 +1,5 @@
-import { pageMeta } from "@/lib/seo";
-import { PRIVACY } from "@/data/legal";
-import { Legal } from "@/components/pages/Legal";
+import { redirect } from "next/navigation";
 
-export const metadata = pageMeta("/privacy");
-
-export default function PrivacyPage() {
-  return <Legal title="Privacy *Policy*" intro={PRIVACY.intro} sections={PRIVACY.sections} />;
+export default function PrivacyRedirectPage() {
+  redirect("/legal#privacy");
 }

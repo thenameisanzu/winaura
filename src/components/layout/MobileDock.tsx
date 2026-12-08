@@ -28,8 +28,8 @@ const MORE_ICONS: Record<string, React.ComponentType<{ className?: string; strok
   "/expertise": Cpu,
   "/insights": Newspaper,
   "/contact": Mail,
-  "/privacy": ShieldCheck,
-  "/terms": FileCheck2,
+  "/legal#privacy": ShieldCheck,
+  "/legal#terms": FileCheck2,
 };
 // Bottom tabs on phones & tablets (hidden ≥ lg)
 const TABS = [
@@ -66,10 +66,6 @@ export function MobileDock() {
   const lastIdxRef = useRef<number | null>(null);
 
   useEffect(() => setMoreOpen(false), [pathname]);
-  useEffect(() => {
-    document.body.style.overflow = moreOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [moreOpen]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
   const moreActive = MORE_NAV.some((m) => isActive(m.href)) && !TABS.some((t) => isActive(t.href));
@@ -140,17 +136,18 @@ export function MobileDock() {
           <>
             <motion.button
               aria-label="Close menu"
-              className="fixed inset-0 z-[80] bg-black/55 backdrop-blur-sm [.light_&]:bg-[#0b2036]/20 lg:hidden"
+              className="fixed inset-0 z-[80] touch-none bg-black/65 [.light_&]:bg-[#0b2036]/30 lg:hidden"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
               onClick={() => { haptic(8); setMoreOpen(false); }}
             />
             <motion.div
               role="dialog" aria-modal="true" aria-label="More navigation"
-              className="glass glass-strong fixed inset-x-2 bottom-2 z-[90] max-h-[86dvh] overflow-y-auto rounded-[2rem] px-6 pb-[calc(1.5rem+var(--safe-bottom))] pt-3 lg:hidden"
-              initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }}
-              transition={{ duration: 0.55, ease: EASE }}
-              drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.5 }}
-              onDragEnd={(_, info) => { if (info.offset.y > 110) { haptic(10); setMoreOpen(false); } }}
+              className="fixed inset-x-2 bottom-2 z-[90] max-h-[86dvh] overflow-y-auto overscroll-contain rounded-[2rem] border border-fg/12 bg-[rgb(var(--bg)/0.96)] px-6 pb-[calc(1.5rem+var(--safe-bottom))] pt-3 shadow-[0_-12px_48px_rgba(0,0,0,0.45)] backdrop-blur-md will-change-transform lg:hidden"
+              initial={{ y: "105%" }} animate={{ y: 0 }} exit={{ y: "105%" }}
+              transition={{ type: "spring", stiffness: 380, damping: 36, mass: 0.75 }}
+              drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.45 }}
+              onDragEnd={(_, info) => { if (info.offset.y > 100 || info.velocity.y > 400) { haptic(10); setMoreOpen(false); } }}
             >
               <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-white/30" />
               <div className="mb-3 flex items-center justify-between">

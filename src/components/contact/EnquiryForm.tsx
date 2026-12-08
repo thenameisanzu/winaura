@@ -165,7 +165,7 @@ export function EnquiryForm() {
               <input data-field="consent" type="checkbox" name="consent" className="mt-1 h-4 w-4 shrink-0 accent-[rgb(148,197,242)]" />
               <span>
                 I agree to the processing of my information as described in the{" "}
-                <Link href="/privacy" target="_blank" className="text-mint underline underline-offset-4">Privacy Policy</Link>. <span className="text-mint">*</span>
+                <Link href="/legal#privacy" target="_blank" className="text-mint underline underline-offset-4">Privacy Policy</Link>. <span className="text-mint">*</span>
               </span>
             </label>
             <ErrorText>{errors.consent}</ErrorText>

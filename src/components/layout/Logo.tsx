@@ -34,7 +34,7 @@ export function Logo({ className, showText = true }: { className?: string; showT
         height={152}
         priority
         quality={90}
-        className="h-6 w-auto object-contain sm:h-10 [.light_&]:hidden"
+        className="h-7 w-auto object-contain sm:h-11 [.light_&]:hidden"
       />
       <Image
         src="/logo-full.png"

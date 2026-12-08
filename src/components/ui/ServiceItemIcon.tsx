@@ -96,7 +96,7 @@ export function ServiceIconGradientDefs() {
   return (
     <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
       <defs>
-        <linearGradient id="winaura-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="winaura-icon-grad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
           <stop offset="0%" stopColor="#38BDF8" />
           <stop offset="50%" stopColor="#3B82F6" />
           <stop offset="100%" stopColor="#F97316" />
