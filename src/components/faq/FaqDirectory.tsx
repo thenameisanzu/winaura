@@ -26,7 +26,7 @@ export function FaqDirectory() {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* Left: Topic filter & contact card */}
-      <aside className="lg:col-span-4">
+      <aside className="min-w-0 lg:col-span-4">
         <div className="space-y-6 lg:sticky lg:top-28">
           <Glass className="rounded-[1.5rem] p-4 sm:p-5 lg:rounded-[1.75rem] lg:p-6">
             <p className="label mb-3 lg:mb-4">Topics</p>
@@ -71,7 +71,7 @@ export function FaqDirectory() {
       </aside>
 
       {/* Right: Clean numbered accordion */}
-      <div className="lg:col-span-8">
+      <div className="min-w-0 lg:col-span-8">
         <Accordion key={activeCat} items={items} />
 
         {/* Mobile "Still have a question?" card */}
