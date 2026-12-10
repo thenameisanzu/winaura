@@ -210,7 +210,7 @@ export function MobileDock() {
         </ul>
         <div className="mt-5 flex items-center justify-around border-t border-fg/10 pt-5">
           {[
-            { href: `https://wa.me/${SITE.phoneRaw}`, label: "WhatsApp", Icon: WhatsAppIcon, ext: true },
+            { href: `https://wa.me/${SITE.whatsappRaw}`, label: "WhatsApp", Icon: WhatsAppIcon, ext: true },
             { href: `tel:${SITE.phone.replace(/\s/g, "")}`, label: "Call", Icon: CallIcon },
             { href: `mailto:${SITE.email}`, label: "Email", Icon: MailIcon },
           ].map((a) => (

@@ -28,9 +28,16 @@ export default function PackagesPage() {
                     </div>
                     <p className="mt-2 text-sm text-fg/50">{t.for}</p>
 
-                    <div className="my-8 flex items-baseline gap-2 border-y border-white/10 py-7">
-                      <span className="text-5xl font-medium tracking-[-0.05em]">{t.price}</span>
-                      <span className="text-sm text-fg/50">{t.priceNote}</span>
+                    <div className="my-8 border-y border-fg/10 py-7">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-4xl font-medium tracking-[-0.05em] sm:text-5xl">{t.price}</span>
+                        {t.priceNote && <span className="text-sm text-fg/50">{t.priceNote}</span>}
+                      </div>
+                      {t.usdPrice && (
+                        <p className="mt-2 font-mono text-xs tracking-wide text-fg/55">
+                          {t.usdPrice}
+                        </p>
+                      )}
                     </div>
 
                     <ul className="flex-1 space-y-3.5">

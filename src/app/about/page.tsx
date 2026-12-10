@@ -91,13 +91,13 @@ export default function AboutPage() {
       </Section>
 
       {/* Commitment */}
-      <Section className="!pt-0">
+      <Section className="!pt-0 !pb-10 lg:!pb-14">
         <div className="container-x">
           <Reveal><p className="label">Our commitment</p></Reveal>
           <div className="mt-8">
             {ABOUT.commitment.map((c, i) => (
               <Reveal key={c} delay={i * 0.12}>
-                <p className={`h1 ${i === 1 ? "text-grad" : ""}`}>{c}</p>
+                <p className={`text-[clamp(1.8rem,4.4vw,3.8rem)] font-medium leading-[1.08] tracking-[-0.04em] ${i === 1 ? "text-grad" : ""}`}>{c}</p>
               </Reveal>
             ))}
           </div>

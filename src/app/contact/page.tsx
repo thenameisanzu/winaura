@@ -12,10 +12,16 @@ export const metadata = pageMeta("/contact");
 
 export default function ContactPage() {
   // Rows driven by data/site.ts
-  const details = [
+  const details: Array<{
+    icon: typeof MailIcon;
+    label: string;
+    value?: string;
+    href?: string;
+    phones?: string[];
+  }> = [
     { icon: MailIcon, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-    { icon: CallIcon, label: "Phone", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
-    { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.phone, href: `https://wa.me/${SITE.phoneRaw}` },
+    { icon: CallIcon, label: "Phone", phones: [SITE.phone, SITE.phoneSecondary] },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.whatsapp, href: `https://wa.me/${SITE.whatsappRaw}` },
     { icon: WebsiteIcon, label: "Website", value: "winauraglobal.com", href: SITE.url },
     { icon: AddressIcon, label: "Address", value: SITE.address },
   ];
@@ -42,7 +48,21 @@ export default function ContactPage() {
                         </span>
                         <span className="min-w-0">
                           <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-fg/40">{d.label}</span>
-                          <span className="mt-0.5 block break-words text-[0.95rem]">{d.value}</span>
+                          {d.phones ? (
+                            <span className="mt-0.5 flex flex-col gap-0.5">
+                              {d.phones.map((num) => (
+                                <a
+                                  key={num}
+                                  href={`tel:${num.replace(/\s/g, "")}`}
+                                  className="block text-[0.95rem] transition-colors hover:text-mint"
+                                >
+                                  {num}
+                                </a>
+                              ))}
+                            </span>
+                          ) : (
+                            <span className="mt-0.5 block break-words text-[0.95rem]">{d.value}</span>
+                          )}
                         </span>
                       </>
                     );
@@ -51,7 +71,7 @@ export default function ContactPage() {
                         {d.href ? (
                           <a href={d.href} target={d.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-white/[0.04]">{body}</a>
                         ) : (
-                          <div className="flex items-center gap-4 p-2">{body}</div>
+                          <div className="group flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-white/[0.04]">{body}</div>
                         )}
                       </li>
                     );

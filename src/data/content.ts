@@ -84,6 +84,7 @@ export const PACKAGES = {
       name: "Standard",
       price: "₹24,999",
       priceNote: "onwards",
+      usdPrice: "Approx. $299 USD",
       for: "Startups and small businesses",
       includes: [
         "Up to 10 pages",
@@ -97,8 +98,9 @@ export const PACKAGES = {
     },
     {
       name: "Premium",
-      price: "₹39,999",
+      price: "₹39,000",
       priceNote: "onwards",
+      usdPrice: "Approx. $469 USD",
       for: "Growing businesses",
       includes: [
         "Up to 15 pages",
@@ -112,8 +114,9 @@ export const PACKAGES = {
     },
     {
       name: "Enterprise",
-      price: "Custom",
-      priceNote: "quotation",
+      price: "Let's Discuss",
+      priceNote: "",
+      usdPrice: "Custom quotation in INR or USD",
       for: "Complex or specialised requirements",
       includes: [
         "Custom development",
@@ -199,7 +202,7 @@ export const CONTACT = {
   success:
     "Thank you for contacting Winaura Technologies. Your enquiry has been submitted. We will review it and get back to you using the contact details provided.",
   error:
-    "Sorry, we couldn't submit your enquiry just now. Please try again, or email us directly at winauratech@gmail.com.",
+    "Sorry, we couldn't submit your enquiry just now. Please try again, or email us directly at winauraglobal@gmail.com.",
 };
 
 // Options for the enquiry form

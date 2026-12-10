@@ -25,25 +25,35 @@ export function Logo({ className, showText = true }: { className?: string; showT
     <Link
       href="/"
       aria-label="Winaura Technologies – home"
-      className={`group inline-flex shrink-0 items-center px-1 py-0.5 transition-transform duration-500 hover:scale-[1.03] sm:px-2 ${className ?? ""}`}
+      className={`group relative inline-flex shrink-0 items-center px-1 py-0.5 transition-transform duration-500 hover:scale-[1.03] sm:px-2 ${className ?? ""}`}
     >
-      <Image
-        src="/logo-full-dark.png"
-        alt="WinAura Technologies"
-        width={640}
-        height={152}
-        priority
-        quality={90}
-        className="h-7 w-auto object-contain sm:h-11 [.light_&]:hidden"
-      />
-      <Image
-        src="/logo-full.png"
-        alt="WinAura Technologies"
-        width={640}
-        height={139}
-        quality={90}
-        className="hidden h-6 w-auto object-contain sm:h-10 [.light_&]:block"
-      />
+      <div className="relative inline-flex items-center">
+        <Image
+          src="/logo-full-dark.png"
+          alt="WinAura Technologies"
+          width={640}
+          height={152}
+          priority
+          unoptimized
+          className="h-8 w-auto object-contain sm:h-11 [.light_&]:hidden"
+        />
+        <Image
+          src="/logo-full.png"
+          alt="WinAura Technologies"
+          width={640}
+          height={139}
+          unoptimized
+          className="hidden h-7 w-auto object-contain sm:h-10 [.light_&]:block"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[2px] left-[43.2%] right-[1.2%] flex select-none justify-between font-sans text-[7.5px] font-bold uppercase leading-none text-[#cbd5e1] sm:bottom-[3px] sm:text-[10.5px] [.light_&]:text-[#243b55]"
+        >
+          {"TECHNOLOGIES".split("").map((ch, idx) => (
+            <span key={idx}>{ch}</span>
+          ))}
+        </span>
+      </div>
     </Link>
   );
 }

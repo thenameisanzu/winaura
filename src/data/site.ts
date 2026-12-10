@@ -7,10 +7,13 @@ export const SITE = {
   tagline: "Your Partner in Digital Progress.",
   strapline: "Building Digital Experiences. Creating New Possibilities.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://winauraglobal.com",
-  email: "winauratech@gmail.com",
+  email: "winauraglobal@gmail.com",
   phone: "+91 9495856844",
+  phoneSecondary: "+91 8590927374",
+  whatsapp: "+91 8590927374",
   // digits only, for wa.me / tel: links
   phoneRaw: "919495856844",
+  whatsappRaw: "918590927374",
   address: "Christuraj Grande, Kottaramattam, Pala, Kottayam, Kerala, India",
   // Add the approved Amazon / publisher URL for the book here. The button
   // on the AI Solutions page only appears when this is non-empty.

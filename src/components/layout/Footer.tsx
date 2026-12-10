@@ -76,16 +76,26 @@ export function Footer() {
               <span className="min-w-0 truncate">{SITE.email}</span>
             </a>
 
-            <a
-              href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-              className="group flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/[0.03] px-3 py-2.5 text-sm text-fg/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/40 hover:bg-fg/[0.06] hover:text-fg"
-            >
+            <div className="group flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/[0.03] px-3 py-2.5 text-sm text-fg/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/40 hover:bg-fg/[0.06] hover:text-fg">
               <CallIcon className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-              <span>{SITE.phone}</span>
-            </a>
+              <div className="flex flex-col gap-0.5">
+                <a
+                  href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+                  className="transition-colors hover:text-mint"
+                >
+                  {SITE.phone}
+                </a>
+                <a
+                  href={`tel:${SITE.phoneSecondary.replace(/\s/g, "")}`}
+                  className="transition-colors hover:text-mint"
+                >
+                  {SITE.phoneSecondary}
+                </a>
+              </div>
+            </div>
 
             <a
-              href={`https://wa.me/${SITE.phoneRaw}`}
+              href={`https://wa.me/${SITE.whatsappRaw}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group mt-1 inline-flex items-center justify-between gap-3 rounded-full border border-[#22c55e]/35 bg-[#22c55e]/10 py-2 pl-2.5 pr-4 text-sm font-medium text-fg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#22c55e]/60 hover:bg-[#22c55e]/20 hover:shadow-[0_10px_24px_-8px_rgba(34,197,94,0.4)]"

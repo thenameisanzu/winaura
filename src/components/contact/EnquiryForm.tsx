@@ -1,38 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Loader2, AlertCircle } from "lucide-react";
-import { CONTACT, CURRENCIES, FORM_SERVICES } from "@/data/content";
+import { Check } from "lucide-react";
+import { CURRENCIES, FORM_SERVICES } from "@/data/content";
+import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/Button";
-import { Glass } from "@/components/ui/Glass";
 import { cn } from "@/lib/utils";
 
 type Errors = Partial<Record<"name" | "email" | "country" | "services" | "message" | "consent", string>>;
-type Status = "idle" | "submitting" | "success" | "error";
 
 const field =
   "w-full rounded-2xl border border-white/12 bg-bg/40 px-5 py-4 text-[1rem] text-fg placeholder:text-fg/30 outline-none transition-all focus:border-mint/60 focus:bg-bg/70 focus:shadow-[0_0_0_4px_rgb(var(--mint)/.12)]";
 
 /**
- * Project enquiry form.
- *  - client-side validation with inline messages
- *  - multi-select service chips
- *  - honeypot + minimum-fill-time spam protection (also re-checked on the server)
- *  - clear success and error states
+ * Project enquiry form — validates inputs and opens WhatsApp with a pre-filled enquiry message.
  */
 export function EnquiryForm() {
-  const [status, setStatus] = useState<Status>("idle");
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [services, setServices] = useState<string[]>([]);
-  const [serverError, setServerError] = useState("");
-  const openedAt = useRef(Date.now()); // used for the "too fast = bot" check
 
   const toggleService = (s: string) =>
     setServices((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
@@ -48,50 +41,51 @@ export function EnquiryForm() {
     if (!fd.get("consent")) errs.consent = "Please accept the Privacy Policy to continue.";
     setErrors(errs);
     if (Object.keys(errs).length) {
-      // focus the first invalid field for keyboard / screen-reader users
       form.querySelector<HTMLElement>(`[data-field="${Object.keys(errs)[0]}"]`)?.focus();
       return;
     }
 
-    setStatus("submitting");
-    setServerError("");
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: get("name"),
-          email: get("email"),
-          company: get("company"),
-          country: get("country"),
-          phone: get("phone"),
-          services,
-          message: get("message"),
-          currency: get("currency"),
-          budget: get("budget"),
-          contactPref: get("contactPref"),
-          website: get("website"), // honeypot – must stay empty
-          elapsed: Date.now() - openedAt.current,
-        }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || CONTACT.error);
-      }
-      setStatus("success");
-    } catch (err) {
-      setServerError(err instanceof Error ? err.message : CONTACT.error);
-      setStatus("error");
-    }
+    const lines = [
+      "*New Project Enquiry — WinAura Technologies*",
+      "",
+      `*Name:* ${get("name")}`,
+      `*Email:* ${get("email")}`,
+      get("company") ? `*Company:* ${get("company")}` : "",
+      `*Country / Region:* ${get("country")}`,
+      get("phone") ? `*Phone:* ${get("phone")}` : "",
+      get("contactPref") ? `*Preferred Contact:* ${get("contactPref")}` : "",
+      `*Services:* ${services.join(", ")}`,
+      get("budget") ? `*Estimated Budget:* ${get("currency")} ${get("budget")}` : "",
+      "",
+      "*Project Description:*",
+      get("message"),
+    ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
+
+    const url = `https://wa.me/${SITE.whatsappRaw}?text=${encodeURIComponent(lines.join("\n"))}`;
+    setWhatsappUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
     <AnimatePresence mode="wait">
-      {status === "success" ? (
+      {whatsappUrl ? (
         <motion.div key="ok" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass glass-strong flex min-h-[420px] flex-col items-start justify-center gap-6 rounded-[2rem] p-8 sm:p-12" role="status">
           <span className="grid h-16 w-16 place-items-center rounded-full bg-mint text-bg shadow-[0_0_50px_rgb(var(--mint)/.5)]"><Check className="h-8 w-8" strokeWidth={2.2} /></span>
-          <h2 className="h2">Enquiry received.</h2>
-          <p className="lead max-w-lg">{CONTACT.success}</p>
+          <h2 className="h2">Opening WhatsApp.</h2>
+          <p className="lead max-w-lg">Your project enquiry is pre-filled and ready to send on WhatsApp. If it didn&apos;t open automatically, use the button below.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button href={whatsappUrl} external>Open WhatsApp</Button>
+            <Button
+              type="button"
+              variant="glass"
+              onClick={() => {
+                setWhatsappUrl(null);
+                setServices([]);
+              }}
+            >
+              Send another enquiry
+            </Button>
+          </div>
         </motion.div>
       ) : (
         <motion.form key="form" onSubmit={onSubmit} noValidate className="glass rounded-[2rem] space-y-6 p-5 sm:p-10" exit={{ opacity: 0 }}>
@@ -154,11 +148,6 @@ export function EnquiryForm() {
             </div>
           </Field>
 
-          {/* Honeypot: hidden from humans, bots tend to fill it */}
-          <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-            <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-          </div>
-
           {/* Consent */}
           <div>
             <label className="flex cursor-pointer items-start gap-3 text-sm text-fg/70">
@@ -171,18 +160,9 @@ export function EnquiryForm() {
             <ErrorText>{errors.consent}</ErrorText>
           </div>
 
-          {/* Server error */}
-          {status === "error" && (
-            <div role="alert" className="flex items-start gap-3 rounded-2xl border border-red-400/40 bg-red-500/10 p-4 text-sm text-red-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {serverError || CONTACT.error}
-            </div>
-          )}
-
           <div className="flex flex-wrap items-center gap-5 pt-2">
-            <Button type="submit" disabled={status === "submitting"}>
-              {status === "submitting" ? (<><Loader2 className="h-4 w-4 animate-spin" /> Sending…</>) : "Send Project Enquiry"}
-            </Button>
-            <p className="text-xs text-fg/40">Fields marked * are required.</p>
+            <Button type="submit">Send Project Enquiry</Button>
+            <p className="text-xs text-fg/40">Fields marked * are required · opens WhatsApp.</p>
           </div>
         </motion.form>
       )}
