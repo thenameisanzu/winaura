@@ -17,7 +17,7 @@ const STEPS = [
 /** Compact "A clear, collaborative process" section for the Home page. */
 export function HomeProcess() {
   return (
-    <Section className="pt-8 sm:pt-12">
+    <Section className="pt-4 sm:pt-6 lg:pt-8">
       <ServiceIconGradientDefs />
       <div className="container-x">
         <Glass sheen className="relative overflow-hidden rounded-[2rem] p-7 sm:rounded-[2.5rem] sm:p-10 lg:p-14">

@@ -15,7 +15,7 @@ const SPAN = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4"
 /** Home "What we do": a bento of six glass tiles, each with a live illustration. */
 export function ServicesBento() {
   return (
-    <Section>
+    <Section className="pt-8 sm:pt-10 lg:pt-12">
       <div className="container-x">
         <SectionHead>
           <Reveal><p className="label">What we do</p></Reveal>

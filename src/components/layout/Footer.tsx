@@ -69,7 +69,9 @@ export function Footer() {
 
           <Col title="Contact" className="lg:col-span-3">
             <a
-              href={`mailto:${SITE.email}`}
+              href={SITE.gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex items-center gap-3 rounded-2xl border border-fg/10 bg-fg/[0.03] px-3 py-2.5 text-sm text-fg/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/40 hover:bg-fg/[0.06] hover:text-fg"
             >
               <MailIcon className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-105" />

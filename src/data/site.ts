@@ -8,11 +8,12 @@ export const SITE = {
   strapline: "Building Digital Experiences. Creating New Possibilities.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://winauraglobal.com",
   email: "winauraglobal@gmail.com",
-  phone: "+91 9495856844",
-  phoneSecondary: "+91 8590927374",
+  gmailComposeUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=winauraglobal@gmail.com",
+  phone: "+91 8590927374",
+  phoneSecondary: "+91 9495856844",
   whatsapp: "+91 8590927374",
   // digits only, for wa.me / tel: links
-  phoneRaw: "919495856844",
+  phoneRaw: "918590927374",
   whatsappRaw: "918590927374",
   address: "Christuraj Grande, Kottaramattam, Pala, Kottayam, Kerala, India",
   // Add the approved Amazon / publisher URL for the book here. The button

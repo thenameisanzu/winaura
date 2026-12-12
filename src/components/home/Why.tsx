@@ -27,7 +27,7 @@ const SPAN = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2"
 /** Why Winaura: five principles as a vibrant, theme-adaptive visual glass bento. */
 export function Why() {
   return (
-    <Section className="pt-8 sm:pt-12">
+    <Section className="pt-4 sm:pt-6 lg:pt-8">
       <div className="container-x">
         <SectionHead>
           <Reveal><p className="label">Why Winaura</p></Reveal>

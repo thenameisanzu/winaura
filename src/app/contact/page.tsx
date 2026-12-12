@@ -19,7 +19,7 @@ export default function ContactPage() {
     href?: string;
     phones?: string[];
   }> = [
-    { icon: MailIcon, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: MailIcon, label: "Email", value: SITE.email, href: SITE.gmailComposeUrl },
     { icon: CallIcon, label: "Phone", phones: [SITE.phone, SITE.phoneSecondary] },
     { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.whatsapp, href: `https://wa.me/${SITE.whatsappRaw}` },
     { icon: WebsiteIcon, label: "Website", value: "winauraglobal.com", href: SITE.url },

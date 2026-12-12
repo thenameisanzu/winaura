@@ -15,7 +15,7 @@ export function CTABand({
   text?: string;
 }) {
   return (
-    <section className="relative px-4 pb-20 pt-10 sm:px-8 sm:pb-28 lg:pb-36">
+    <section className="relative px-4 pb-14 pt-6 sm:px-8 sm:pb-20 sm:pt-8 lg:pb-24">
       <Reveal>
         <Glass strong className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[2rem] px-6 py-16 text-center sm:rounded-[2.75rem] sm:px-12 sm:py-24 lg:py-28">
           {/* animated horizon glow */}

@@ -212,7 +212,7 @@ export function MobileDock() {
           {[
             { href: `https://wa.me/${SITE.whatsappRaw}`, label: "WhatsApp", Icon: WhatsAppIcon, ext: true },
             { href: `tel:${SITE.phone.replace(/\s/g, "")}`, label: "Call", Icon: CallIcon },
-            { href: `mailto:${SITE.email}`, label: "Email", Icon: MailIcon },
+            { href: SITE.gmailComposeUrl, label: "Email", Icon: MailIcon, ext: true },
           ].map((a) => (
             <a
               key={a.label}

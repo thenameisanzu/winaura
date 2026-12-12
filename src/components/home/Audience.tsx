@@ -11,7 +11,7 @@ const ICONS = [Rocket, Store, Briefcase, GraduationCap, HeartPulse, ShoppingBag,
 /** "Who we work with": statement on the left, eight pill-shaped sector badges with gradient SVG icons on the right. */
 export function Audience() {
   return (
-    <Section className="pt-8 sm:pt-12">
+    <Section className="pt-4 sm:pt-6 lg:pt-8">
       <ServiceIconGradientDefs />
       <div className="container-x">
         <Glass className="rounded-[2rem] p-6 sm:rounded-[2.75rem] sm:p-10 lg:p-14">
